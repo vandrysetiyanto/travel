@@ -345,7 +345,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. TESTIMONI (3 KOLOM HIBRIDA) */}
+{/* 5. TESTIMONI (DINAMIS DARI DATABASE) */}
       {approvedTestimonials.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
           <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -354,24 +354,25 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-            {/* Review 1 */}
-            <div className="bg-white rounded-[20px] border border-[#E5E7EB] p-8 shadow-xs flex flex-col justify-between space-y-6">
-              <div className="flex text-amber-400 gap-1">
-                {[...Array(approvedTestimonials[0]?.rating || 5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
-                ))}
+            {approvedTestimonials.map((t: any) => (
+              <div key={t.id} className="bg-white rounded-[20px] border border-[#E5E7EB] p-8 shadow-xs flex flex-col justify-between space-y-6">
+                <div className="flex text-amber-400 gap-1">
+                  {[...Array(t.rating || 5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <p className="text-sm text-slate-700 italic leading-relaxed">&ldquo;{t.comment}&rdquo;</p>
+                <div>
+                  <p className="font-extrabold text-slate-900 text-sm">{t.pilgrim_name}</p>
+                  <p className="text-xs text-slate-400">{t.city} • {t.package_name}</p>
+                </div>
               </div>
-              <p className="text-sm text-slate-700 italic leading-relaxed">&ldquo;{approvedTestimonials[0]?.comment}&rdquo;</p>
-              <div>
-                <p className="font-extrabold text-slate-900 text-sm">{approvedTestimonials[0]?.pilgrim_name}</p>
-                <p className="text-xs text-slate-400">{approvedTestimonials[0]?.city} • {approvedTestimonials[0]?.package_name}</p>
-              </div>
-            </div>
+            ))}
 
-            {/* Center Photo Documentation */}
+            {/* Center Documentation Photo */}
             <div className="relative rounded-[20px] overflow-hidden shadow-2xl aspect-[4/5] bg-slate-900">
               <img
-                src="https://images.unsplash.com/photo-1564769625865-9042b590e004?auto=format&fit=crop&w=800&q=80"
+                src="/images/kaaba-day.jpg"
                 alt="Dokumentasi Jamaah"
                 className="w-full h-full object-cover opacity-90"
               />
@@ -380,20 +381,6 @@ export default function HomePage() {
                   <p className="font-black text-base">Keluarga Besar Jamaah Umroh</p>
                   <p className="text-xs text-slate-300">Keberangkatan Musim Umroh Bersama Al-Barakah</p>
                 </div>
-              </div>
-            </div>
-
-            {/* Review 2 or fallback */}
-            <div className="bg-white rounded-[20px] border border-[#E5E7EB] p-8 shadow-xs flex flex-col justify-between space-y-6">
-              <div className="flex text-amber-400 gap-1">
-                {[...Array(approvedTestimonials[1]?.rating || approvedTestimonials[0]?.rating || 5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
-                ))}
-              </div>
-              <p className="text-sm text-slate-700 italic leading-relaxed">&ldquo;{approvedTestimonials[1]?.comment || 'Pelayanan sangat profesional, hotel dekat Masjidil Haram, dan muthawif sangat membimbing ibadah dengan sabar.'}&rdquo;</p>
-              <div>
-                <p className="font-extrabold text-slate-900 text-sm">{approvedTestimonials[1]?.pilgrim_name || 'Hj. Siti Aminah'}</p>
-                <p className="text-xs text-slate-400">{approvedTestimonials[1]?.city || 'Bandung'} • {approvedTestimonials[1]?.package_name || 'Umroh VIP Bintang 5'}</p>
               </div>
             </div>
           </div>
