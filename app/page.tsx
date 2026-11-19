@@ -20,6 +20,9 @@ export default function HomePage() {
 
   const approvedTestimonials = db.prepare('SELECT * FROM testimonials WHERE status = \'APPROVED\' ORDER BY id DESC LIMIT 2').all() as any[];
   const companyProfile = (db.prepare('SELECT * FROM company_profile WHERE id = 1').get() as any) || {};
+  const rawPhone = companyProfile.phone || '081234567890';
+  const cleanPhone = rawPhone.replace(/[^0-9]/g, '');
+  const waNumber = cleanPhone.startsWith('0') ? '62' + cleanPhone.slice(1) : cleanPhone;
   const publicFaqs = db.prepare('SELECT * FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC, id ASC').all() as any[];
 
   return (
@@ -470,7 +473,7 @@ export default function HomePage() {
     </a>
   </div>
 
-      <Footer />
+      <Footer profile={companyProfile} />
     </div>
   );
 }
