@@ -23,7 +23,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* 1. DARK HERO + FLOATING SEARCH */}
-      <section className="relative bg-[#0D1512] text-white pt-16 pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative bg-[#0D1512] text-white pt-16 pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "linear-gradient(to bottom, rgba(13,21,18,0.92), rgba(13,21,18,0.96)), url('/images/kaaba-night.jpg')" }}>
         <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-400 text-xs font-bold tracking-wide backdrop-blur-md">
@@ -127,7 +127,7 @@ export default function HomePage() {
             <div className="relative">
               <div className="relative rounded-[20px] overflow-hidden shadow-2xl bg-slate-900 aspect-[4/3]">
                 <img
-                  src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80"
+                  src="/images/kaaba-day.jpg"
                   alt="Jamaah Umroh"
                   className="w-full h-full object-cover opacity-90"
                 />
@@ -354,7 +354,7 @@ export default function HomePage() {
           {/* Left Column: Vertical photo */}
           <div className="relative rounded-[20px] overflow-hidden shadow-xl aspect-[3/4] bg-slate-900">
             <img
-              src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+              src="/images/kaaba-close.jpg"
               alt="Jamaah Berdoa"
               className="w-full h-full object-cover opacity-90"
             />
