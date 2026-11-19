@@ -1471,6 +1471,7 @@ function PembayaranTab() {
 
 /* ===================== PENGATURAN PROFIL TRAVEL ===================== */
 function PengaturanTab() {
+  const [subTab, setSubTab] = useState<'profile' | 'partners' | 'staff' | 'system'>('profile');
   const [profile, setProfile] = useState<any>({});
   const [bankAccounts, setBankAccounts] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -1545,157 +1546,195 @@ function PengaturanTab() {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl">
-      {/* Profile Form */}
-      <form onSubmit={saveProfile} className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div>
-            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-slate-900"></span> Identitas Resmi & Kop Cetak Dokumen
-            </h3>
-            <p className="text-xs text-slate-500">Informasi ini otomatis tampil pada header Kwitansi, Manifest, Label Koper, dan Laporan.</p>
-          </div>
-          <button
-            type="submit"
-            disabled={loading}
-            className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition disabled:opacity-50"
-          >
-            {loading ? '...' : 'Simpan'}
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Brand Travel *</label>
-            <input
-              value={profile.company_name || ''}
-              onChange={e => setProfile({ ...profile, company_name: e.target.value })}
-              placeholder="Contoh: Al-Barakah Tour & Travel"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-              required
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Legalitas PT / CV</label>
-            <input
-              value={profile.legal_name || ''}
-              onChange={e => setProfile({ ...profile, legal_name: e.target.value })}
-              placeholder="Contoh: PT. Al-Barakah Mandiri Utama"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">No. Izin PPIU / Kemenag *</label>
-            <input
-              value={profile.ppiu_number || ''}
-              onChange={e => setProfile({ ...profile, ppiu_number: e.target.value })}
-              placeholder="Contoh: Izin Kemenag No. 123/PPIU/2024"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Direktur / Pimpinan *</label>
-            <input
-              value={profile.director_name || ''}
-              onChange={e => setProfile({ ...profile, director_name: e.target.value })}
-              placeholder="Contoh: H. Ahmad Fauzi"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-              required
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nomor Telepon / WhatsApp</label>
-            <input
-              value={profile.phone || ''}
-              onChange={e => setProfile({ ...profile, phone: e.target.value })}
-              placeholder="Contoh: 081234567890"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-            />
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email Resmi</label>
-            <input
-              type="email"
-              value={profile.email || ''}
-              onChange={e => setProfile({ ...profile, email: e.target.value })}
-              placeholder="info@travelumroh.com"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Alamat Kantor Pusat</label>
-            <textarea
-              rows={2}
-              value={profile.address || ''}
-              onChange={e => setProfile({ ...profile, address: e.target.value })}
-              placeholder="Jalan Raya Umroh No. 45, Jakarta Selatan"
-              className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
-            />
-          </div>
-        </div>
-      </form>
-
-      {/* Bank Accounts Section */}
-      <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-          <div>
-            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-600"></span> Rekening Bank Pembayaran Jamaah
-            </h3>
-            <p className="text-xs text-slate-500">Daftar rekening tujuan transfer yang akan tampil pada halaman pembayaran & kwitansi.</p>
-          </div>
-          <button
-            onClick={() => setShowAddBankModal(true)}
-            className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-xs flex items-center gap-1.5"
-          >
-            <span>+ Tambah Rekening</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {bankAccounts.map((b: any) => (
-            <div key={b.id} className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col justify-between space-y-3 shadow-xs">
-              <div>
-                <div className="flex justify-between items-start">
-                  <span className="text-xs font-black px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-800">{b.bank_name}</span>
-                  <button onClick={() => deleteBank(b.id)} className="text-rose-600 hover:bg-rose-50 p-1.5 rounded-lg text-xs font-bold transition">
-                    Hapus
-                  </button>
-                </div>
-                <p className="font-mono text-base font-black text-slate-900 mt-3">{b.account_number}</p>
-                <p className="text-xs font-bold text-slate-600 mt-0.5">a.n. {b.account_holder}</p>
-              </div>
-            </div>
-          ))}
-          {bankAccounts.length === 0 && (
-            <div className="col-span-full text-center py-12 text-slate-400 text-xs">Belum ada rekening bank terdaftar.</div>
-          )}
-        </div>
+    <div className="space-y-6 max-w-6xl">
+      {/* Sub-tabs header */}
+      <div className="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+        <button
+          onClick={() => setSubTab('profile')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'profile' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+        >
+          🏢 Profil & Rekening Bank
+        </button>
+        <button
+          onClick={() => setSubTab('partners')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'partners' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+        >
+          🤝 Mitra & Running Ticker
+        </button>
+        <button
+          onClick={() => setSubTab('staff')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'staff' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+        >
+          👥 Staf & Hak Akses
+        </button>
+        <button
+          onClick={() => setSubTab('system')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'system' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+        >
+          🛡️ Log Aktivitas & Zona Berbahaya
+        </button>
       </div>
 
-      {/* Add Bank Centered Modal Pop-up */}
-      {showAddBankModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-6">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-4">
-              <h3 className="text-base font-black text-slate-900">Tambah Rekening Bank Baru</h3>
-              <button onClick={() => setShowAddBankModal(false)} className="text-slate-400 hover:text-slate-600 font-bold text-lg">&times;</button>
+      {subTab === 'profile' && (
+        <div className="space-y-6">
+          {/* Profile Form */}
+          <form onSubmit={saveProfile} className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-slate-900"></span> Identitas Resmi & Kop Cetak Dokumen
+                </h3>
+                <p className="text-xs text-slate-500">Informasi ini otomatis tampil pada header Kwitansi, Manifest, Label Koper, dan Laporan.</p>
+              </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition disabled:opacity-50"
+              >
+                {loading ? '...' : 'Simpan Profil'}
+              </button>
             </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Brand Travel *</label>
+                <input
+                  value={profile.company_name || ''}
+                  onChange={e => setProfile({ ...profile, company_name: e.target.value })}
+                  placeholder="Contoh: Al-Barakah Tour & Travel"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none font-semibold"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Legal PT *</label>
+                <input
+                  value={profile.legal_name || ''}
+                  onChange={e => setProfile({ ...profile, legal_name: e.target.value })}
+                  placeholder="Contoh: PT. Al Barakah Wisata Utama"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nomor SK Kemenag / PPIU *</label>
+                <input
+                  value={profile.ppiu_number || ''}
+                  onChange={e => setProfile({ ...profile, ppiu_number: e.target.value })}
+                  placeholder="Contoh: SK Kemenag RI No. 123/2025"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none font-mono"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nomor Telepon / WhatsApp *</label>
+                <input
+                  value={profile.phone || ''}
+                  onChange={e => setProfile({ ...profile, phone: e.target.value })}
+                  placeholder="+62 812-3456-7890"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Email Resmi *</label>
+                <input
+                  value={profile.email || ''}
+                  onChange={e => setProfile({ ...profile, email: e.target.value })}
+                  placeholder="cs@albarakahtravel.co.id"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Website Resmi</label>
+                <input
+                  value={profile.website || ''}
+                  onChange={e => setProfile({ ...profile, website: e.target.value })}
+                  placeholder="https://travel.idigivice.com"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Alamat Kantor *</label>
+                <textarea
+                  value={profile.address || ''}
+                  onChange={e => setProfile({ ...profile, address: e.target.value })}
+                  rows={2}
+                  placeholder="Jl. Raya Umroh No. 45, Jakarta Selatan"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none resize-none"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </form>
+
+          {/* Bank Accounts Section */}
+          <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+              <div>
+                <h3 className="text-base font-extrabold text-slate-900">Rekening Bank Perusahaan</h3>
+                <p className="text-xs text-slate-500">Daftar rekening bank penampung pembayaran jamaah yang tampil pada sistem.</p>
+              </div>
+              <button
+                onClick={() => setShowAddBankModal(true)}
+                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition shadow-sm"
+              >
+                + Tambah Rekening
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {bankAccounts.map((b: any) => (
+                <div key={b.id} className="border border-slate-200 rounded-2xl p-4 flex justify-between items-start bg-slate-50/50">
+                  <div>
+                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full uppercase">{b.bank_name}</span>
+                    <h4 className="font-black text-slate-900 text-base mt-2 font-mono">{b.account_number}</h4>
+                    <p className="text-xs text-slate-600 font-medium">a.n. {b.account_holder}</p>
+                  </div>
+                  <button onClick={() => deleteBank(b.id)} className="text-slate-400 hover:text-rose-600 transition p-1">
+                    🗑️
+                  </button>
+                </div>
+              ))}
+              {bankAccounts.length === 0 && (
+                <p className="col-span-2 text-center py-6 text-xs text-slate-400">Belum ada rekening bank terdaftar.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'partners' && <SettingsPartnersSection />}
+
+      {subTab === 'staff' && (
+        <div className="space-y-8">
+          <KelolaStaf />
+          <KelolaIzinRole />
+        </div>
+      )}
+
+      {subTab === 'system' && (
+        <div className="space-y-8">
+          <LogAktivitas />
+          <SettingsResetSection />
+        </div>
+      )}
+
+      {/* Add Bank Modal */}
+      {showAddBankModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <h3 className="text-base font-black text-slate-900">Tambah Rekening Bank</h3>
             <form onSubmit={addBankAccount} className="space-y-4 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Nama Bank (Cth: BCA / Mandiri / BSI)</label>
+                <label className="block font-bold text-slate-700 mb-1">Nama Bank</label>
                 <input
                   type="text"
                   value={newBank.bank_name}
                   onChange={e => setNewBank({ ...newBank, bank_name: e.target.value })}
-                  placeholder="BCA / Mandiri / BSI"
-                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  placeholder="Cth: Bank Syariah Indonesia (BSI)"
+                  className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none"
                   required
                 />
               </div>
@@ -1744,14 +1783,6 @@ function PengaturanTab() {
   );
 }
 
-
-/* ===================== JURNAL BUKU BESAR ===================== */
-
-/* ===================== MUTASI STOK GUDANG ===================== */
-
-/* ===================== JURNAL UMUM TAB ===================== */
-
-/* ===================== BEBAN OPERASIONAL TAB ===================== */
 function ExpensesTab() {
   const [expenses, setExpenses] = useState<any[]>([]);
   const [coaList, setCoaList] = useState<any[]>([]);
