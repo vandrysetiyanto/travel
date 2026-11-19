@@ -30,7 +30,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* 1. DARK HERO + FLOATING SEARCH */}
-      <section className="relative bg-[#0D1512] text-white pt-16 pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "linear-gradient(to bottom, rgba(13,21,18,0.92), rgba(13,21,18,0.96)), url('/images/kaaba-night.jpg')" }}>
+      <section className="relative bg-[#0D1512] text-white pt-16 pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden bg-cover bg-center" style={{ backgroundImage: "linear-gradient(to bottom, rgba(13,21,18,0.65), rgba(13,21,18,0.80)), url('/images/kaaba-night.jpg')" }}>
         <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-400 text-xs font-bold tracking-wide backdrop-blur-md">
@@ -39,7 +39,7 @@ export default function HomePage() {
           </div>
 
           {/* Headline */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] drop-shadow-md">
             Wujudkan Niat Suci Anda,<br />
             <span className="text-[#F5B81C]">Ibadah Khusyuk & Terencana.</span>
           </h1>
