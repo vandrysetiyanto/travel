@@ -38,3 +38,18 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.08);
 }
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}

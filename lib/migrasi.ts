@@ -402,6 +402,31 @@ export const MIGRATIONS: Migrasi[] = [
       `);
     },
   },
+  {
+    nomor: 11,
+    nama: 'partners-table',
+    jalankan: (db) => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS partners (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          type TEXT DEFAULT 'AIRLINE',
+          is_active INTEGER DEFAULT 1,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+
+      // Seed default partners if empty
+      const count = (db.prepare('SELECT COUNT(*) as c FROM partners').get() as any).c;
+      if (count === 0) {
+        const insert = db.prepare('INSERT INTO partners (name, type, is_active) VALUES (?, ?, 1)');
+        insert.run('Garuda Indonesia', 'AIRLINE');
+        insert.run('Saudia Airlines', 'AIRLINE');
+        insert.run('Bank Syariah Indonesia', 'BANK');
+        insert.run('BCA Syariah', 'BANK');
+      }
+    },
+  },
 ];
 
 export type HasilMigrasi = {

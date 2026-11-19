@@ -9,6 +9,7 @@ import { COMPANY_CONFIG } from '@/lib/config';
 export const revalidate = 30;
 
 export default function HomePage() {
+  const partners = db.prepare('SELECT * FROM partners WHERE is_active = 1').all() as any[];
   const packages = db.prepare('SELECT * FROM packages WHERE is_active = 1 ORDER BY price ASC LIMIT 3').all() as any[];
   const batches = db.prepare(`
     SELECT b.*, 
@@ -111,14 +112,18 @@ export default function HomePage() {
       {/* 2. MITRA & TRUST SPLIT */}
       <section className="bg-white py-20 px-4 sm:px-6 lg:px-8 border-b border-slate-200">
         <div className="max-w-6xl mx-auto space-y-16">
-          {/* Monochrome Partner Logos */}
-          <div className="text-center space-y-4">
-            <p className="text-xs font-extrabold text-slate-400 uppercase tracking-widest">Didukung Maskapai & Perbankan Nasional</p>
-            <div className="flex flex-wrap items-center justify-center gap-10 sm:gap-16 opacity-60 grayscale hover:grayscale-0 transition duration-300 font-extrabold text-sm sm:text-base text-slate-700">
-              <span>GARUDA INDONESIA</span>
-              <span>SAUDIA AIRLINES</span>
-              <span>BANK SYARIAH INDONESIA</span>
-              <span>BCA SYARIAH</span>
+          {/* Running Marquee Partner Logos */}
+          <div className="space-y-4 overflow-hidden">
+            <p className="text-xs font-extrabold text-slate-400 uppercase tracking-widest text-center">Didukung Maskapai & Perbankan Nasional</p>
+            <div className="w-full overflow-hidden relative py-2 before:absolute before:left-0 before:top-0 before:bottom-0 before:w-20 before:bg-gradient-to-r before:from-white before:to-transparent before:z-10 after:absolute after:right-0 after:top-0 after:bottom-0 after:w-20 after:bg-gradient-to-l after:from-white after:to-transparent after:z-10">
+              <div className="animate-marquee flex items-center gap-16">
+                {[...partners, ...partners, ...partners].map((p, idx) => (
+                  <div key={idx} className="flex items-center gap-2.5 text-slate-700 font-extrabold tracking-wider text-sm sm:text-base uppercase whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#F5B81C]"></span>
+                    <span>{p.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
