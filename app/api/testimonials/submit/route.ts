@@ -4,43 +4,56 @@ import db from '@/lib/db';
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { phone_or_booking, rating, comment } = body;
+    const { phone, rating, comment, booking_code } = body;
 
-    if (!phone_or_booking || !comment) {
-      return NextResponse.json({ success: false, message: 'Nomor WhatsApp/Kode Booking dan ulasan wajib diisi' }, { status: 400 });
+    if (!phone || !rating || !comment) {
+      return NextResponse.json({ success: false, message: 'Nomor WhatsApp, rating, dan ulasan wajib diisi' }, { status: 400 });
     }
 
-    // Verifikasi apakah nomor HP atau kode booking terdaftar di database jamaah
-    const query = `
-      SELECT j.full_name, j.phone, t.booking_code, p.name as package_name, j.address
+    const cleanPhone = phone.trim();
+
+    // Cari data jamaah berdasarkan nomor WhatsApp
+    const pilgrimQuery = `
+      SELECT j.id as jamaah_id, j.full_name, j.phone, t.id as transaction_id, t.booking_code, p.name as package_name, b.batch_name, j.address
         FROM master_jamaah j
         JOIN booking_jamaah bj ON j.id = bj.jamaah_id
         JOIN transactions t ON bj.transaction_id = t.id
         JOIN batches b ON t.batch_id = b.id
         JOIN packages p ON b.package_id = p.id
-       WHERE j.phone LIKE ? OR t.booking_code = ?
-       LIMIT 1
+       WHERE j.phone LIKE ?
+       ORDER BY t.created_at DESC
     `;
 
-    const cleanInput = phone_or_booking.trim();
-    const pilgrim = db.prepare(query).get(`%${cleanInput}%`, cleanInput) as any;
+    const matches = db.prepare(pilgrimQuery).all(`%${cleanPhone}%`) as any[];
 
-    if (!pilgrim) {
+    if (matches.length === 0) {
       return NextResponse.json({ 
         success: false, 
-        message: 'Nomor WhatsApp atau Kode Booking tidak ditemukan dalam data resmi jamaah Al-Barakah. Pastikan nomor yang dimasukkan sesuai saat pendaftaran.' 
+        message: 'Nomor WhatsApp tidak ditemukan dalam data resmi jamaah. Pastikan nomor yang dimasukkan sesuai saat pendaftaran.' 
       }, { status: 400 });
     }
 
-    // Simpan testimoni resmi terverifikasi
+    // Jika jamaah memiliki lebih dari 1 booking (repeat pilgrim) dan belum memilih booking_code
+    if (matches.length > 1 && !booking_code) {
+      return NextResponse.json({ 
+        success: true, 
+        multiple_bookings: true,
+        bookings: matches.map(m => ({ booking_code: m.booking_code, package_name: m.package_name, batch_name: m.batch_name }))
+      });
+    }
+
+    // Pilih booking yang sesuai (jika >1 pilih yang match booking_code, jika 1 ambil index 0)
+    const selected = (booking_code ? matches.find(m => m.booking_code === booking_code) : matches[0]) || matches[0];
+
+    // Simpan testimoni
     db.prepare(`
       INSERT INTO testimonials (booking_code, pilgrim_name, city, package_name, rating, comment, status)
       VALUES (?, ?, ?, ?, ?, ?, 'PENDING')
     `).run(
-      pilgrim.booking_code || cleanInput, 
-      pilgrim.full_name, 
-      pilgrim.address || 'Indonesia', 
-      pilgrim.package_name || 'Paket Umroh Al-Barakah', 
+      selected.booking_code, 
+      selected.full_name, 
+      selected.address || 'Indonesia', 
+      selected.package_name, 
       Number(rating) || 5, 
       comment
     );

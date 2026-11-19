@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Star, CheckCircle2, Heart, ShieldCheck } from 'lucide-react';
+import { Star, CheckCircle2, Heart, ShieldCheck, Layers } from 'lucide-react';
 
 export default function SubmitTestimonialPage() {
-  const [formData, setFormData] = useState({
-    phone_or_booking: '',
-    rating: 5,
-    comment: '',
-  });
+  const [phone, setPhone] = useState('');
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState('');
+  const [multipleBookings, setMultipleBookings] = useState<any[] | null>(null);
+  const [selectedBooking, setSelectedBooking] = useState('');
+  
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -24,11 +25,21 @@ export default function SubmitTestimonialPage() {
       const res = await fetch('/api/testimonials/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          phone,
+          rating,
+          comment,
+          booking_code: selectedBooking,
+        }),
       });
       const d = await res.json();
       if (d.success) {
-        setSubmitted(true);
+        if (d.multiple_bookings) {
+          setMultipleBookings(d.bookings);
+          setSelectedBooking(d.bookings[0]?.booking_code || '');
+        } else {
+          setSubmitted(true);
+        }
       } else {
         setError(d.message || 'Gagal mengirim testimoni.');
       }
@@ -51,7 +62,7 @@ export default function SubmitTestimonialPage() {
             </div>
             <h1 className="text-2xl font-black text-slate-900 tracking-tight">Ulasan Resmi Jamaah Umroh</h1>
             <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-              Masukkan nomor WhatsApp atau kode booking terdaftar untuk membagikan pengalaman ibadah Anda.
+              Masukkan nomor WhatsApp Anda untuk membagikan pengalaman ibadah bersama Al-Barakah Travel.
             </p>
           </div>
 
@@ -72,21 +83,42 @@ export default function SubmitTestimonialPage() {
               <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
                 <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
                 <p className="text-xs text-emerald-800 leading-relaxed">
-                  <b>Verifikasi Otomatis:</b> Sistem kami hanya menerima ulasan dari nomor WhatsApp atau kode booking jamaah yang terdaftar di sistem resmi Al-Barakah Travel.
+                  <b>Verifikasi No. WhatsApp:</b> Cukup masukkan nomor WhatsApp yang Anda daftarkan. Sistem otomatis mengenali nama dan paket Anda.
                 </p>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">No. WhatsApp / Kode Booking *</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Nomor WhatsApp Terdaftar *</label>
                 <input
                   type="text"
                   required
-                  placeholder="Cth: 08123456789 atau TRV-2026-XXXX"
-                  value={formData.phone_or_booking}
-                  onChange={e => setFormData({ ...formData, phone_or_booking: e.target.value })}
+                  placeholder="Cth: 081234567890"
+                  value={phone}
+                  onChange={e => setPhone(e.target.value)}
                   className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-mono text-slate-900 outline-none focus:border-slate-400 transition"
                 />
               </div>
+
+              {/* Jika jamaah punya lebih dari 1 riwayat booking (repeat pilgrim) */}
+              {multipleBookings && multipleBookings.length > 0 && (
+                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 space-y-2">
+                  <label className="block text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                    <Layers className="w-4 h-4 text-amber-600" />
+                    <span>Pilih Perjalanan / Paket yang Ingin Diulas:</span>
+                  </label>
+                  <select
+                    value={selectedBooking}
+                    onChange={e => setSelectedBooking(e.target.value)}
+                    className="w-full bg-white border border-amber-300 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 outline-none"
+                  >
+                    {multipleBookings.map((b: any) => (
+                      <option key={b.booking_code} value={b.booking_code}>
+                        {b.package_name} ({b.batch_name}) — [{b.booking_code}]
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Penilaian Pelayanan (Rating) *</label>
@@ -95,13 +127,13 @@ export default function SubmitTestimonialPage() {
                     <button
                       type="button"
                       key={star}
-                      onClick={() => setFormData({ ...formData, rating: star })}
+                      onClick={() => setRating(star)}
                       className="p-1.5 text-amber-400 hover:scale-110 transition cursor-pointer"
                     >
-                      <Star className={`w-7 h-7 ${star <= formData.rating ? 'fill-current' : 'text-slate-200'}`} />
+                      <Star className={`w-7 h-7 ${star <= rating ? 'fill-current' : 'text-slate-200'}`} />
                     </button>
                   ))}
-                  <span className="ml-2 text-xs font-bold text-slate-700">{formData.rating} / 5 Bintang</span>
+                  <span className="ml-2 text-xs font-bold text-slate-700">{rating} / 5 Bintang</span>
                 </div>
               </div>
 
@@ -111,8 +143,8 @@ export default function SubmitTestimonialPage() {
                   required
                   rows={4}
                   placeholder="Ceritakan pengalaman Anda mengenai hotel, muthawif, dan pelayanan travel..."
-                  value={formData.comment}
-                  onChange={e => setFormData({ ...formData, comment: e.target.value })}
+                  value={comment}
+                  onChange={e => setComment(e.target.value)}
                   className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium text-slate-900 outline-none focus:border-slate-400 transition resize-none"
                 ></textarea>
               </div>
@@ -122,7 +154,7 @@ export default function SubmitTestimonialPage() {
                 disabled={loading}
                 className="w-full py-4 bg-[#111916] hover:bg-black text-[#F5B81C] font-extrabold rounded-full text-xs transition shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading ? 'Memverifikasi & Mengirim...' : 'Kirim Ulasan Terverifikasi 🚀'}
+                {loading ? 'Memproses Ulasan...' : 'Kirim Ulasan Terverifikasi 🚀'}
               </button>
             </form>
           )}
