@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import db, { initDB } from '@/lib/db';
 import { requireAdmin, requireOwner } from '@/lib/auth';
@@ -46,6 +47,8 @@ export async function POST(req: NextRequest) {
           updated_at = CURRENT_TIMESTAMP
       `).run(profile);
       catatAudit({ user: auth.user, action: 'UPDATE', module: 'settings', notes: 'Profil perusahaan berhasil diperbarui' });
+      revalidatePath('/');
+      revalidatePath('/packages');
 
       return NextResponse.json({ success: true, message: 'Profil perusahaan berhasil diperbarui' });
     }

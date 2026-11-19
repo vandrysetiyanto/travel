@@ -6,7 +6,7 @@ import { formatRupiah } from '@/lib/utils';
 import { ShieldCheck, Clock, Plane, ArrowRight, Building, Sparkles, Star, Search, MapPin, Users, Award, Calendar } from 'lucide-react';
 import { COMPANY_CONFIG } from '@/lib/config';
 
-export const revalidate = 30;
+export const dynamic = 'force-dynamic';
 
 export default function HomePage() {
   const partners = db.prepare('SELECT * FROM partners WHERE is_active = 1').all() as any[];
