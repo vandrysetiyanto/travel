@@ -1,68 +1,85 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { Plane, ShieldCheck, Phone, Mail, MapPin, Lock } from 'lucide-react';
 
 export default function Footer() {
-  const [company, setCompany] = useState({
-    company_name: 'Al-Barakah Tour & Travel',
-    legal_name: 'PT. Al-Barakah Mandiri Utama',
-    ppiu_number: 'Izin Kemenag No. 123/PPIU/2024',
-    address: 'Jl. Jenderal Sudirman No. 45, Jakarta Selatan',
-    phone: '0812-3456-7890',
-    email: 'info@albarakah.co.id',
-  });
-
-  useEffect(() => {
-    fetch('/api/admin/settings')
-      .then((r) => r.json())
-      .then((d) => {
-        if (d.success && d.company && d.company.company_name) {
-          setCompany(d.company);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   return (
-    <footer className="bg-white border-t border-slate-200/80 text-slate-600 mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-2 space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">🕋</span>
-              <span className="text-base font-extrabold text-slate-900 tracking-tight">
-                {company.company_name}
+    <footer className="bg-[#0D1512] text-white pt-16 pb-12 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+          {/* Col 1: Brand */}
+          <div className="space-y-4 md:col-span-1">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#C6F135] text-[#111916] flex items-center justify-center font-black">
+                <Plane className="w-5 h-5" />
+              </div>
+              <span className="text-xl font-extrabold tracking-tight text-white">
+                Al-Barakah <span className="text-[#C6F135]">Travel</span>
               </span>
             </div>
-            <p className="text-xs text-slate-500 max-w-md leading-relaxed">
-              {company.legal_name ? `${company.legal_name} • ` : ''}
-              {company.ppiu_number}. Penyelenggara Perjalanan Ibadah Umroh (PPIU) resmi terakreditasi Kemenag RI yang melayani ibadah sesuai tuntunan Sunnah.
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Penyelenggara Perjalanan Ibadah Umroh (PPIU) berizin resmi Kementerian Agama RI. Mengutamakan kenyamanan, kekhusyukan, dan amanah perjalanan suci Anda.
             </p>
+            <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+              <ShieldCheck className="w-4 h-4" />
+              <span>SK Kemenag RI No. 123/2025</span>
+            </div>
           </div>
 
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Layanan Jamaah</h4>
-            <ul className="space-y-2 text-xs text-slate-500">
-              <li><a href="/packages" className="hover:text-slate-900 transition">Daftar Paket Umroh</a></li>
-              <li><a href="/track" className="hover:text-slate-900 transition">Lacak Status Pendaftaran</a></li>
-              <li><a href="/register" className="hover:text-slate-900 transition">Pendaftaran Online</a></li>
-              <li><a href="/admin/login" className="hover:text-slate-900 transition">Portal Masuk Staf</a></li>
+          {/* Col 2: Quick Links */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-extrabold text-[#C6F135] uppercase tracking-wider">Navigasi Utama</h4>
+            <ul className="space-y-2 text-xs text-slate-300">
+              <li><Link href="/" className="hover:text-[#C6F135] transition">Beranda Utama</Link></li>
+              <li><Link href="/packages" className="hover:text-[#C6F135] transition">Katalog Paket Umroh</Link></li>
+              <li><Link href="/track" className="hover:text-[#C6F135] transition">Cek Status & Tagihan</Link></li>
+              <li><Link href="/register" className="hover:text-[#C6F135] transition">Pendaftaran Jamaah</Link></li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider mb-3">Kantor & Kontak</h4>
-            <div className="text-xs text-slate-500 space-y-1.5 leading-relaxed">
-              <p>{company.address}</p>
-              <p>WhatsApp: <b className="text-slate-800 font-mono">{company.phone}</b></p>
-              <p>Email: <span className="text-slate-800">{company.email}</span></p>
+          {/* Col 3: Contact */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-extrabold text-[#C6F135] uppercase tracking-wider">Kontak & Layanan</h4>
+            <ul className="space-y-2.5 text-xs text-slate-300">
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#C6F135] shrink-0" />
+                <span>+62 812-3456-7890</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#C6F135] shrink-0" />
+                <span>cs@albarakahtravel.co.id</span>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#C6F135] shrink-0 mt-0.5" />
+                <span>Jl. Raya Umroh No. 45, Jakarta Selatan, Indonesia</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Col 4: Staff / Admin Portal */}
+          <div className="space-y-3">
+            <h4 className="text-sm font-extrabold text-[#C6F135] uppercase tracking-wider">Layanan Staf</h4>
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Akses khusus manajemen, tour leader, dan staf operasional biro perjalanan.
+            </p>
+            <div className="pt-1">
+              <Link
+                href="/admin/login"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-[#C6F135] hover:text-[#111916] text-white font-bold px-4 py-2.5 rounded-full text-xs transition border border-white/10"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Portal Masuk Staf / Admin</span>
+              </Link>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-slate-100 mt-8 pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-          <p>© {new Date().getFullYear()} {company.legal_name || company.company_name}. Hak Cipta Dilindungi.</p>
-          <p>Sistem Operasional Umroh v2.5</p>
+        {/* Bottom Copyright */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>© 2026 Al-Barakah Tour & Travel. Powered by iDigivice.</p>
+          <div className="flex gap-6">
+            <a href="#" className="hover:text-slate-300 transition">Kebijakan Privasi</a>
+            <a href="#" className="hover:text-slate-300 transition">Syarat & Ketentuan</a>
+          </div>
         </div>
       </div>
     </footer>
