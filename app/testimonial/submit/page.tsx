@@ -3,13 +3,11 @@
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Star, CheckCircle2, Heart } from 'lucide-react';
+import { Star, CheckCircle2, Heart, ShieldCheck } from 'lucide-react';
 
 export default function SubmitTestimonialPage() {
   const [formData, setFormData] = useState({
-    pilgrim_name: '',
-    city: 'Indonesia',
-    package_name: 'Paket Umroh Al-Barakah',
+    phone_or_booking: '',
     rating: 5,
     comment: '',
   });
@@ -51,9 +49,9 @@ export default function SubmitTestimonialPage() {
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto shadow-xs">
               <Heart className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Kesan Perjalanan Umroh</h1>
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Ulasan Resmi Jamaah Umroh</h1>
             <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-              Bagikan pengalaman dan ulasan ibadah Anda bersama Al-Barakah Travel dalam beberapa detik.
+              Masukkan nomor WhatsApp atau kode booking terdaftar untuk membagikan pengalaman ibadah Anda.
             </p>
           </div>
 
@@ -64,22 +62,29 @@ export default function SubmitTestimonialPage() {
               </div>
               <h3 className="text-xl font-extrabold text-slate-900">Jazakallah Khairan Katsiran!</h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
-                Ulasan Anda sangat berarti bagi kami dan calon jamaah lainnya. Semoga ibadah umroh Anda mabrur.
+                Ulasan terverifikasi Anda telah berhasil dikirim dan akan segera tampil di halaman utama website. Semoga mabrur.
               </p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
-              {error && <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-medium">{error}</div>}
+              {error && <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-medium leading-relaxed">{error}</div>}
+
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+                <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
+                <p className="text-xs text-emerald-800 leading-relaxed">
+                  <b>Verifikasi Otomatis:</b> Sistem kami hanya menerima ulasan dari nomor WhatsApp atau kode booking jamaah yang terdaftar di sistem resmi Al-Barakah Travel.
+                </p>
+              </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Nama Lengkap Anda *</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">No. WhatsApp / Kode Booking *</label>
                 <input
                   type="text"
                   required
-                  placeholder="Cth: H. Ahmad Zulkarnain"
-                  value={formData.pilgrim_name}
-                  onChange={e => setFormData({ ...formData, pilgrim_name: e.target.value })}
-                  className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium text-slate-900 outline-none focus:border-slate-400 transition"
+                  placeholder="Cth: 08123456789 atau TRV-2026-XXXX"
+                  value={formData.phone_or_booking}
+                  onChange={e => setFormData({ ...formData, phone_or_booking: e.target.value })}
+                  className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-mono text-slate-900 outline-none focus:border-slate-400 transition"
                 />
               </div>
 
@@ -117,7 +122,7 @@ export default function SubmitTestimonialPage() {
                 disabled={loading}
                 className="w-full py-4 bg-[#111916] hover:bg-black text-[#F5B81C] font-extrabold rounded-full text-xs transition shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading ? 'Mengirim Ulasan...' : 'Kirim Ulasan Saya 🚀'}
+                {loading ? 'Memverifikasi & Mengirim...' : 'Kirim Ulasan Terverifikasi 🚀'}
               </button>
             </form>
           )}
