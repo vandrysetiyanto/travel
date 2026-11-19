@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Plane, ShieldCheck, Phone, Mail, MapPin, Lock } from 'lucide-react';
+import { COMPANY_CONFIG } from '@/lib/config';
 
 export default function Footer() {
   return (
@@ -21,7 +22,7 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
               <ShieldCheck className="w-4 h-4" />
-              <span>SK Kemenag RI No. 123/2025</span>
+              <span>{COMPANY_CONFIG.ppiuNumber}</span>
             </div>
           </div>
 
@@ -42,15 +43,15 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs text-slate-300">
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#C6F135] shrink-0" />
-                <span>+62 812-3456-7890</span>
+                <span>{COMPANY_CONFIG.whatsappNumber}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#C6F135] shrink-0" />
-                <span>cs@albarakahtravel.co.id</span>
+                <span>{COMPANY_CONFIG.email}</span>
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#C6F135] shrink-0 mt-0.5" />
-                <span>Jl. Raya Umroh No. 45, Jakarta Selatan, Indonesia</span>
+                <span>{COMPANY_CONFIG.address}</span>
               </li>
             </ul>
           </div>
@@ -75,7 +76,7 @@ export default function Footer() {
 
         {/* Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>© 2026 Al-Barakah Tour & Travel. Powered by iDigivice.</p>
+          <p>© 2026 {COMPANY_CONFIG.name}. Powered by iDigivice.</p>
           <div className="flex gap-6">
             <a href="#" className="hover:text-slate-300 transition">Kebijakan Privasi</a>
             <a href="#" className="hover:text-slate-300 transition">Syarat & Ketentuan</a>
