@@ -293,6 +293,52 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* GALERI TANAH SUCI (MAKKAH & MADINAH) */}
+      <section className="bg-white py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200">
+        <div className="max-w-6xl mx-auto space-y-12">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <span className="text-xs font-extrabold text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3.5 py-1 rounded-full">Galeri Tanah Suci</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Suasana Makkah & Madinah</h2>
+            <p className="text-sm text-slate-600">Gambaran nyata keindahan dan kekhusyukan tempat beribadah di Dua Kota Suci.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Makkah Haram */}
+            <div className="group relative rounded-[20px] overflow-hidden shadow-xl aspect-[4/3] bg-slate-900">
+              <img src="/images/makkah-haram.jpg" alt="Masjidil Haram Makkah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
+                <div className="text-white space-y-1">
+                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Makkah Al-Mukarramah</span>
+                  <h4 className="font-black text-base">Masjidil Haram & Suasana Tawaf</h4>
+                </div>
+              </div>
+            </div>
+
+            {/* Medina Nabawi */}
+            <div className="group relative rounded-[20px] overflow-hidden shadow-xl aspect-[4/3] bg-slate-900">
+              <img src="/images/medina-nabawi.jpg" alt="Masjid Nabawi Madinah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
+                <div className="text-white space-y-1">
+                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Madinah Al-Munawwarah</span>
+                  <h4 className="font-black text-base">Halaman Payung Raudhah Masjid Nabawi</h4>
+                </div>
+              </div>
+            </div>
+
+            {/* Makkah Skyscrapers */}
+            <div className="group relative rounded-[20px] overflow-hidden shadow-xl aspect-[4/3] bg-slate-900">
+              <img src="/images/makkah-skyscrapers.jpg" alt="Akomodasi Makkah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
+                <div className="text-white space-y-1">
+                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Akomodasi Strategis</span>
+                  <h4 className="font-black text-base">Kawasan Hotel Dekat Pelataran Haram</h4>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 5. TESTIMONI (3 KOLOM HIBRIDA) */}
       {approvedTestimonials.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-24 w-full">
