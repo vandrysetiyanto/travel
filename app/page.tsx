@@ -19,6 +19,8 @@ export default function HomePage() {
   `).all() as any[];
 
   const approvedTestimonials = db.prepare('SELECT * FROM testimonials WHERE status = \'APPROVED\' ORDER BY id DESC LIMIT 2').all() as any[];
+  const companyProfile = (db.prepare('SELECT * FROM company_profile WHERE id = 1').get() as any) || {};
+  const publicFaqs = db.prepare('SELECT * FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC, id ASC').all() as any[];
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F6F7F6] text-[#111916] selection:bg-[#F5B81C] selection:text-[#111916]">
@@ -387,7 +389,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* 6. FAQ (2 KOLOM) */}
+{/* 6. FAQ (2 KOLOM - DINAMIS DARI DATABASE) */}
       <section className="bg-white py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column: Vertical photo */}
@@ -407,26 +409,17 @@ export default function HomePage() {
 
           {/* Right Column: Dark Accordion */}
           <div className="space-y-4">
-            <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#F5B81C]">Bagaimana cara mendaftar dan memilih jadwal keberangkatan?</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Anda dapat memilih paket di katalog, lalu klik "Daftar Paket Ini" untuk mengisi data diri jamaah. Sistem akan mencatat pemesanan dan memberikan kode booking instan.
-              </p>
-            </div>
-
-            <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#F5B81C]">Apakah pembayaran DP dan pelunasan dapat dicicil?</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Ya, jamaah dapat melakukan pembayaran awal (DP) sesuai ketentuan paket, dan sisa pelunasan dapat dicicil bertahap sebelum batas akhir manifest keberangkatan.
-              </p>
-            </div>
-
-            <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#F5B81C]">Apakah harga paket sudah termasuk tiket pesawat dan visa?</h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Semua harga paket bersifat transparan dan sudah mencakup tiket pesawat PP (direct flight), hotel berbintang, konsumsi 3x sehari, visa umroh, serta bimbingan muthawif.
-              </p>
-            </div>
+            {publicFaqs.map((f: any) => (
+              <div key={f.id} className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
+                <h3 className="font-extrabold text-sm text-[#F5B81C]">{f.question}</h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  {f.answer}
+                </p>
+              </div>
+            ))}
+            {publicFaqs.length === 0 && (
+              <p className="text-xs text-slate-400 text-center py-4">Belum ada pertanyaan FAQ.</p>
+            )}
           </div>
         </div>
       </section>

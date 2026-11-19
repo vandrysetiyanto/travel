@@ -427,6 +427,42 @@ export const MIGRATIONS: Migrasi[] = [
       }
     },
   },
+  {
+    nomor: 12,
+    nama: 'faqs-table',
+    jalankan: (db) => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS faqs (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          question TEXT NOT NULL,
+          answer TEXT NOT NULL,
+          is_active INTEGER DEFAULT 1,
+          sort_order INTEGER DEFAULT 0,
+          created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+        );
+      `);
+
+      const count = (db.prepare('SELECT COUNT(*) as c FROM faqs').get() as any).c;
+      if (count === 0) {
+        const insert = db.prepare('INSERT INTO faqs (question, answer, is_active, sort_order) VALUES (?, ?, 1, ?)');
+        insert.run(
+          'Bagaimana cara mendaftar dan memilih jadwal keberangkatan?',
+          'Anda dapat memilih paket di katalog, lalu klik "Daftar Paket Ini" untuk mengisi data diri jamaah. Sistem akan mencatat pemesanan dan memberikan kode booking instan.',
+          1
+        );
+        insert.run(
+          'Apakah pembayaran DP dan pelunasan dapat dicicil?',
+          'Ya, jamaah dapat melakukan pembayaran awal (DP) sesuai ketentuan paket, dan sisa pelunasan dapat dicicil bertahap sebelum batas akhir manifest keberangkatan.',
+          2
+        );
+        insert.run(
+          'Apakah harga paket sudah termasuk tiket pesawat dan visa?',
+          'Semua harga paket bersifat transparan dan sudah mencakup tiket pesawat PP (direct flight), hotel berbintang, konsumsi 3x sehari, visa umroh, serta bimbingan muthawif.',
+          3
+        );
+      }
+    },
+  },
 ];
 
 export type HasilMigrasi = {

@@ -20,6 +20,7 @@ import { PresensiBandaraTab } from '@/components/dashboard/presensi-bandara';
 import { TestimonialsTab } from '@/components/dashboard/testimonials';
 import { SettingsResetSection } from '@/components/dashboard/settings-reset';
 import { SettingsPartnersSection } from '@/components/dashboard/settings-partners';
+import { SettingsFaqSection } from '@/components/dashboard/settings-faq';
 import { MasterAgenTab, KomisiAgenTab } from '@/components/dashboard/agen';
 
 import { EmptyState, StatusBadge, DocBadge, FInput, ToastContainer } from '@/components/dashboard/ui-dasar';
@@ -1471,7 +1472,7 @@ function PembayaranTab() {
 
 /* ===================== PENGATURAN PROFIL TRAVEL ===================== */
 function PengaturanTab() {
-  const [subTab, setSubTab] = useState<'profile' | 'partners' | 'staff' | 'system'>('profile');
+  const [subTab, setSubTab] = useState<'profile' | 'partners' | 'faq' | 'staff' | 'system'>('profile');
   const [profile, setProfile] = useState<any>({});
   const [bankAccounts, setBankAccounts] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -1560,6 +1561,12 @@ function PengaturanTab() {
           className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'partners' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
         >
           🤝 Mitra & Running Ticker
+        </button>
+        <button
+          onClick={() => setSubTab('faq')}
+          className={`px-4 py-2.5 rounded-xl text-xs font-bold transition ${subTab === 'faq' ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+        >
+          ❓ FAQ Publik
         </button>
         <button
           onClick={() => setSubTab('staff')}
@@ -1706,6 +1713,7 @@ function PengaturanTab() {
       )}
 
       {subTab === 'partners' && <SettingsPartnersSection />}
+      {subTab === 'faq' && <SettingsFaqSection />}
 
       {subTab === 'staff' && (
         <div className="space-y-8">
