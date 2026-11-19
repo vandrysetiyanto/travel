@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Search, Upload, CheckCircle2, Clock, XCircle, CreditCard, ArrowRight, Building2, AlertCircle, Smartphone } from 'lucide-react';
+import { Search, Upload, CheckCircle2, Clock, XCircle, CreditCard, ArrowRight, Building2, AlertCircle, Smartphone, Layers } from 'lucide-react';
 import { formatRupiah } from '@/lib/utils';
 
 const STATUS_LABEL: Record<string, { text: string; color: string }> = {
@@ -44,7 +44,6 @@ const EWALLET_LIST = [
   'Lainnya (E-Wallet Lain)'
 ];
 
-// Helper helper format ribuan
 const formatThousand = (val: string) => {
   const digits = val.replace(/\D/g, '');
   if (!digits) return '';
@@ -53,30 +52,28 @@ const formatThousand = (val: string) => {
 
 export default function TrackForm({ initialCode = '' }: { initialCode?: string }) {
   const [code, setCode] = useState(initialCode);
-  // 4 digit terakhir nomor HP — dipakai membuka nama lengkap & nomor kwitansi.
   const [verify, setVerify] = useState('');
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<any>(null);
+  const [multipleRegistrations, setMultipleRegistrations] = useState<any[] | null>(null);
+  const [selectedBookingCode, setSelectedBookingCode] = useState('');
+  
   const [error, setError] = useState('');
   const [showUpload, setShowUpload] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadMsg, setUploadMsg] = useState('');
 
-  // Official Destination Banks from DB
   const [officialBanks, setOfficialBanks] = useState<any[]>([]);
 
-  // Form inputs
   const [rawAmount, setRawAmount] = useState('');
   const [displayAmount, setDisplayAmount] = useState('');
   const [uploadPhase, setUploadPhase] = useState('DP');
   const [destinationBank, setDestinationBank] = useState('');
   const [paymentChannel, setPaymentChannel] = useState<'BANK' | 'EWALLET'>('BANK');
   
-  // Bank sender
   const [senderBankSelect, setSenderBankSelect] = useState('Bank BCA');
   const [senderBankCustom, setSenderBankCustom] = useState('');
   
-  // E-Wallet sender
   const [senderEwalletSelect, setSenderEwalletSelect] = useState('QRIS');
   const [senderEwalletCustom, setSenderEwalletCustom] = useState('');
 
@@ -103,23 +100,32 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
     setDisplayAmount(raw ? formatThousand(raw) : '');
   };
 
-  const doSearch = async (searchCode?: string) => {
+  const doSearch = async (searchCode?: string, specificBooking?: string) => {
     const q = (searchCode || code).trim();
     if (!q) return;
     setLoading(true);
     setError('');
     setData(null);
+    setMultipleRegistrations(null);
     setUploadMsg('');
     try {
       const v = verify.replace(/\D/g, '').slice(0, 4);
-      const res = await fetch(`/api/track?code=${encodeURIComponent(q)}${v ? `&verify=${v}` : ''}`);
+      let url = `/api/track?q=${encodeURIComponent(q)}${v ? `&verify=${v}` : ''}`;
+      if (specificBooking) {
+        url += `&booking_code=${encodeURIComponent(specificBooking)}`;
+      }
+      const res = await fetch(url);
       const json = await res.json();
       if (json.success) {
-        setData(json);
+        if (json.multiple) {
+          setMultipleRegistrations(json.registrations);
+        } else {
+          setData(json);
+        }
       } else {
-        setError(json.message || 'Kode booking tidak ditemukan.');
+        setError(json.message || 'Data pendaftaran tidak ditemukan.');
       }
-    } catch (err: any) {
+    } catch {
       setError('Gagal menghubungi server.');
     } finally {
       setLoading(false);
@@ -178,8 +184,7 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
   const reg = data?.registration;
   const statusInfo = reg ? (STATUS_LABEL[reg.payment_status] || STATUS_LABEL.PENDING) : null;
 
-  // Safe Financial Values calculation to avoid NaN
-  const pkgPrice = Number(reg?.package_price || reg?.total_amount || reg?.price || 0);
+  const pkgPrice = Number(reg?.total_amount || 0);
   const paidAmount = Number(reg?.paid_amount || 0);
   const remainingAmount = Number(reg?.remaining_amount != null ? reg.remaining_amount : Math.max(0, pkgPrice - paidAmount));
 
@@ -188,18 +193,18 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
       <div>
         <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Cek Status & Invoice Ibadah</h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
-          Masukkan Kode Booking yang Anda terima saat pendaftaran untuk memeriksa tagihan dan mengirim bukti transfer.
+          Masukkan Nomor WhatsApp atau Kode Booking untuk memeriksa tagihan dan mengirim bukti transfer.
         </p>
       </div>
 
       {/* Search Bar */}
-      <div className="flex gap-2">
+      <div className="flex flex-col sm:flex-row gap-2">
         <input
           type="text"
           value={code}
-          onChange={(e) => setCode(e.target.value.toUpperCase())}
-          placeholder="Contoh: UMR-2609-1234"
-          className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm font-mono focus:ring-2 focus:ring-slate-900 focus:outline-none"
+          onChange={(e) => setCode(e.target.value)}
+          placeholder="Cth: 081234567890 atau UMR-2609-1234"
+          className="flex-1 bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-slate-900 focus:outline-none"
           onKeyDown={(e) => e.key === 'Enter' && doSearch()}
         />
         <input
@@ -208,14 +213,14 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
           value={verify}
           onChange={(e) => setVerify(e.target.value.replace(/\D/g, '').slice(0, 4))}
           placeholder="4 digit HP"
-          title="4 digit terakhir nomor HP yang dipakai saat mendaftar (untuk membuka nama lengkap)"
-          className="w-32 bg-white border border-slate-300 rounded-xl px-3 py-3 text-sm font-mono text-center focus:ring-2 focus:ring-slate-900 focus:outline-none"
+          title="4 digit terakhir nomor HP untuk membuka rincian"
+          className="w-full sm:w-32 bg-white border border-slate-300 rounded-xl px-3 py-3 text-sm font-mono text-center focus:ring-2 focus:ring-slate-900 focus:outline-none"
           onKeyDown={(e) => e.key === 'Enter' && doSearch()}
         />
         <button
           onClick={() => doSearch()}
           disabled={loading}
-          className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 rounded-xl transition flex items-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
+          className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider cursor-pointer"
         >
           <Search className="w-4 h-4" />
           <span>{loading ? 'Mencari...' : 'Cek Status'}</span>
@@ -234,6 +239,38 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
         </div>
       )}
 
+      {/* Multiple Registrations Selector (Repeat Pilgrim) */}
+      {multipleRegistrations && multipleRegistrations.length > 0 && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-4">
+          <div className="flex items-center gap-2 text-amber-900 font-extrabold text-sm">
+            <Layers className="w-5 h-5 text-amber-600" />
+            <span>Ditemukan {multipleRegistrations.length} Riwayat Pendaftaran untuk No. WhatsApp ini:</span>
+          </div>
+          <p className="text-xs text-amber-700">Silakan pilih salah satu kode booking di bawah untuk melihat rincian tagihan:</p>
+          <div className="space-y-2">
+            {multipleRegistrations.map((m: any) => (
+              <div key={m.booking_code} className="bg-white p-4 rounded-xl border border-amber-300 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 shadow-xs">
+                <div>
+                  <span className="font-mono font-black text-slate-900">{m.booking_code}</span>
+                  <p className="text-xs text-slate-600 font-semibold mt-0.5">{m.package_name} ({m.batch_name})</p>
+                  <p className="text-[10px] text-slate-400">Terdaftar: {m.created_at}</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setSelectedBookingCode(m.booking_code);
+                    doSearch(code, m.booking_code);
+                    setMultipleRegistrations(null);
+                  }}
+                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition"
+                >
+                  Pilih & Lihat Tagihan &rarr;
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {reg && (
         <div className="space-y-6">
           {/* Invoice Summary Card */}
@@ -244,9 +281,7 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                 <p className="text-2xl font-mono font-black text-emerald-400 mt-0.5">{reg.booking_code}</p>
                 <p className="text-[11px] text-slate-400 mt-1">Tanggal Daftar: {reg.created_at || '-'}</p>
               </div>
-              <span className={`px-3 py-1 rounded-full text-xs font-bold ${statusInfo?.color}`}>
-                {statusInfo?.text}
-              </span>
+              <span className={`px-3 py-1 rounded-full text-xs font-bold ${statusInfo?.color}`}>\n                {statusInfo?.text}\n              </span>
             </div>
 
             <div className="p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs border-b border-slate-100">
@@ -268,7 +303,7 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
               </div>
             </div>
 
-            {/* Financial Breakdown (Fixed NaN) */}
+            {/* Financial Breakdown */}
             <div className="p-5 sm:p-6 bg-slate-50/70 grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <span className="text-[11px] text-slate-500 block">Total Biaya Paket:</span>
@@ -285,7 +320,7 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
             </div>
           </div>
 
-          {/* Official Bank Account Destination Cards */}
+          {/* Official Bank Destination Cards */}
           {reg.payment_status !== 'PAID' && (
             <div className="bg-white border border-slate-200/80 rounded-2xl p-5 sm:p-6 space-y-4 shadow-xs">
               <div className="flex items-center justify-between flex-wrap gap-2">
@@ -296,7 +331,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                 <span className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Silakan transfer ke salah satu rekening berikut</span>
               </div>
 
-              {/* Dynamic Bank Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {officialBanks.length > 0 ? (
                   officialBanks.map((b: any) => (
@@ -315,7 +349,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                 )}
               </div>
 
-              {/* Toggle Upload Button */}
               <div className="pt-2">
                 <button
                   type="button"
@@ -337,7 +370,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                 <p className="text-[11px] text-slate-500 mt-0.5">Lengkapi data transfer/e-wallet untuk mempermudah verifikasi tim finance.</p>
               </div>
 
-              {/* Pilih Metode Pembayaran Pengirim */}
               <div className="space-y-1.5">
                 <label className="block text-xs font-bold text-slate-700">Metode Pengiriman Dana *</label>
                 <div className="grid grid-cols-2 gap-2 max-w-sm">
@@ -369,7 +401,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* Bank Tujuan */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Rekening Tujuan Travel *</label>
                   <select
@@ -390,7 +421,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </select>
                 </div>
 
-                {/* Tahap Pembayaran */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Tahap Pembayaran *</label>
                   <select
@@ -404,7 +434,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </select>
                 </div>
 
-                {/* Jumlah Transfer (Formatted Auto Rp) */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Nominal yang Ditransfer *</label>
                   <div className="relative">
@@ -421,7 +450,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </div>
                 </div>
 
-                {/* Pilihan Bank / E-Wallet Pengirim */}
                 {paymentChannel === 'BANK' ? (
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">Bank Asal Pengirim *</label>
@@ -450,7 +478,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </div>
                 )}
 
-                {/* Custom Bank Name if 'Lainnya' */}
                 {paymentChannel === 'BANK' && senderBankSelect === 'Lainnya (Bank Lain)' && (
                   <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-700 mb-1">Nama Bank Pengirim Lainnya *</label>
@@ -465,7 +492,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </div>
                 )}
 
-                {/* Custom E-Wallet Name if 'Lainnya' */}
                 {paymentChannel === 'EWALLET' && senderEwalletSelect === 'Lainnya (E-Wallet Lain)' && (
                   <div className="sm:col-span-2">
                     <label className="block text-xs font-bold text-slate-700 mb-1">Nama Aplikasi / E-Wallet Lainnya *</label>
@@ -480,7 +506,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   </div>
                 )}
 
-                {/* Nomor Rekening / Nomor HP E-Wallet */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {paymentChannel === 'BANK' ? 'Nomor Rekening Pengirim (Opsional)' : 'Nomor HP Akun E-Wallet (Opsional)'}
@@ -495,7 +520,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   />
                 </div>
 
-                {/* Nama Pemilik Rekening / Akun */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {paymentChannel === 'BANK' ? 'Nama Pemilik Rekening *' : 'Nama Akun / Pemilik E-Wallet *'}
@@ -510,7 +534,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                   />
                 </div>
 
-                {/* File Upload */}
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">Foto Bukti Transfer / Resi E-Wallet *</label>
                   <input
@@ -536,7 +559,6 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
             </form>
           )}
 
-          {/* Payment History */}
           {data.payments && data.payments.length > 0 && (
             <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
               <div className="p-4 border-b border-slate-100">
@@ -554,10 +576,10 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
                     </tr>
                   </thead>
                   <tbody>
-                    {data.payments.map((pay: any) => {
+                    {data.payments.map((pay: any, idx: number) => {
                       const ps = PAY_STATUS[pay.status] || PAY_STATUS.WAITING_APPROVAL;
                       return (
-                        <tr key={pay.id} className="border-t border-slate-100">
+                        <tr key={idx} className="border-t border-slate-100">
                           <td className="px-4 py-3 font-mono font-semibold">{pay.payment_number}</td>
                           <td className="px-4 py-3 font-bold text-slate-900">{formatRupiah(pay.amount)}</td>
                           <td className="px-4 py-3 text-slate-600">{pay.payment_phase}</td>
