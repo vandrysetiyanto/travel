@@ -20,7 +20,7 @@ export default function HomePage() {
   const approvedTestimonials = db.prepare('SELECT * FROM testimonials WHERE status = \'APPROVED\' ORDER BY id DESC LIMIT 2').all() as any[];
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F6F7F6] text-[#111916] selection:bg-[#C6F135] selection:text-[#111916]">
+    <div className="flex flex-col min-h-screen bg-[#F6F7F6] text-[#111916] selection:bg-[#F5B81C] selection:text-[#111916]">
       <Navbar />
 
       {/* 1. DARK HERO + FLOATING SEARCH */}
@@ -28,14 +28,14 @@ export default function HomePage() {
         <div className="max-w-5xl mx-auto text-center space-y-6 relative z-10">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-400 text-xs font-bold tracking-wide backdrop-blur-md">
-            <ShieldCheck className="w-4 h-4 text-[#C6F135]" />
+            <ShieldCheck className="w-4 h-4 text-[#F5B81C]" />
             <span>Izin Resmi PPIU Kemenag RI • Pasti Berangkat</span>
           </div>
 
           {/* Headline */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1]">
             Wujudkan Niat Suci Anda,<br />
-            <span className="text-[#C6F135]">Ibadah Khusyuk & Terencana.</span>
+            <span className="text-[#F5B81C]">Ibadah Khusyuk & Terencana.</span>
           </h1>
 
           {/* Subtitle */}
@@ -47,7 +47,7 @@ export default function HomePage() {
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/packages"
-              className="bg-[#C6F135] hover:bg-[#b0d828] text-[#111916] font-extrabold px-8 py-4 rounded-full text-sm transition shadow-lg flex items-center gap-2 group"
+              className="bg-[#F5B81C] hover:bg-[#b0d828] text-[#111916] font-extrabold px-8 py-4 rounded-full text-sm transition shadow-lg flex items-center gap-2 group"
             >
               <span>Pilih Paket Ibadah</span>
               <ArrowRight className="w-4 h-4 transition group-hover:translate-x-0.5" />
@@ -97,9 +97,9 @@ export default function HomePage() {
               <div className="pt-5 sm:pt-0">
                 <button
                   type="submit"
-                  className="w-full bg-[#111916] hover:bg-black text-[#C6F135] font-extrabold py-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full bg-[#111916] hover:bg-black text-[#F5B81C] font-extrabold py-3.5 rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2 cursor-pointer"
                 >
-                  <Search className="w-4 h-4 text-[#C6F135]" />
+                  <Search className="w-4 h-4 text-[#F5B81C]" />
                   <span>Cari Paket</span>
                 </button>
               </div>
@@ -135,7 +135,7 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
               </div>
               <div className="absolute bottom-6 left-6 bg-white/95 backdrop-blur-md rounded-[20px] px-6 py-4 shadow-xl border border-slate-200 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-[#C6F135] text-[#111916] flex items-center justify-center font-black text-lg">
+                <div className="w-12 h-12 rounded-full bg-[#F5B81C] text-[#111916] flex items-center justify-center font-black text-lg">
                   <Users className="w-6 h-6" />
                 </div>
                 <div>
@@ -237,7 +237,7 @@ export default function HomePage() {
                     className={`w-full text-center font-extrabold py-3.5 rounded-full text-xs transition shadow-sm block ${
                       isVip
                         ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/20'
-                        : 'bg-[#111916] hover:bg-black text-[#C6F135]'
+                        : 'bg-[#111916] hover:bg-black text-[#F5B81C]'
                     }`}
                   >
                     Daftar Paket Ini
@@ -253,14 +253,14 @@ export default function HomePage() {
       <section className="bg-[#0D1512] text-white py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto space-y-16">
           <div className="text-center max-w-2xl mx-auto space-y-3">
-            <span className="text-xs font-extrabold text-[#C6F135] uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full">Mengapa Memilih Kami</span>
+            <span className="text-xs font-extrabold text-[#F5B81C] uppercase tracking-widest bg-white/10 px-3.5 py-1 rounded-full">Mengapa Memilih Kami</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Standar Pelayanan Ibadah Terbaik</h2>
             <p className="text-sm text-slate-300">Dedikasi penuh untuk memastikan kekhusyukan dan kenyamanan Anda di Tanah Suci.</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-[#16201C] border border-white/10 rounded-[20px] p-8 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#C6F135]/10 text-[#C6F135] flex items-center justify-center font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5B81C]/10 text-[#F5B81C] flex items-center justify-center font-black">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-white text-base">Izin Resmi Kemenag</h3>
@@ -268,7 +268,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-[#16201C] border border-white/10 rounded-[20px] p-8 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#C6F135]/10 text-[#C6F135] flex items-center justify-center font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5B81C]/10 text-[#F5B81C] flex items-center justify-center font-black">
                 <Plane className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-white text-base">Direct Flight</h3>
@@ -276,7 +276,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-[#16201C] border border-white/10 rounded-[20px] p-8 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#C6F135]/10 text-[#C6F135] flex items-center justify-center font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5B81C]/10 text-[#F5B81C] flex items-center justify-center font-black">
                 <Building className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-white text-base">Hotel Dekat Haram</h3>
@@ -284,7 +284,7 @@ export default function HomePage() {
             </div>
 
             <div className="bg-[#16201C] border border-white/10 rounded-[20px] p-8 space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#C6F135]/10 text-[#C6F135] flex items-center justify-center font-black">
+              <div className="w-12 h-12 rounded-2xl bg-[#F5B81C]/10 text-[#F5B81C] flex items-center justify-center font-black">
                 <Award className="w-6 h-6" />
               </div>
               <h3 className="font-extrabold text-white text-base">Bimbingan Sunnah</h3>
@@ -309,7 +309,7 @@ export default function HomePage() {
               <img src="/images/makkah-haram.jpg" alt="Masjidil Haram Makkah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
                 <div className="text-white space-y-1">
-                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Makkah Al-Mukarramah</span>
+                  <span className="text-[10px] font-bold text-[#F5B81C] uppercase tracking-wider">Makkah Al-Mukarramah</span>
                   <h4 className="font-black text-base">Masjidil Haram & Suasana Tawaf</h4>
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default function HomePage() {
               <img src="/images/medina-nabawi.jpg" alt="Masjid Nabawi Madinah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
                 <div className="text-white space-y-1">
-                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Madinah Al-Munawwarah</span>
+                  <span className="text-[10px] font-bold text-[#F5B81C] uppercase tracking-wider">Madinah Al-Munawwarah</span>
                   <h4 className="font-black text-base">Halaman Payung Raudhah Masjid Nabawi</h4>
                 </div>
               </div>
@@ -331,7 +331,7 @@ export default function HomePage() {
               <img src="/images/makkah-skyscrapers.jpg" alt="Akomodasi Makkah" className="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6">
                 <div className="text-white space-y-1">
-                  <span className="text-[10px] font-bold text-[#C6F135] uppercase tracking-wider">Akomodasi Strategis</span>
+                  <span className="text-[10px] font-bold text-[#F5B81C] uppercase tracking-wider">Akomodasi Strategis</span>
                   <h4 className="font-black text-base">Kawasan Hotel Dekat Pelataran Haram</h4>
                 </div>
               </div>
@@ -416,21 +416,21 @@ export default function HomePage() {
           {/* Right Column: Dark Accordion */}
           <div className="space-y-4">
             <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#C6F135]">Bagaimana cara mendaftar dan memilih jadwal keberangkatan?</h3>
+              <h3 className="font-extrabold text-sm text-[#F5B81C]">Bagaimana cara mendaftar dan memilih jadwal keberangkatan?</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Anda dapat memilih paket di katalog, lalu klik "Daftar Paket Ini" untuk mengisi data diri jamaah. Sistem akan mencatat pemesanan dan memberikan kode booking instan.
               </p>
             </div>
 
             <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#C6F135]">Apakah pembayaran DP dan pelunasan dapat dicicil?</h3>
+              <h3 className="font-extrabold text-sm text-[#F5B81C]">Apakah pembayaran DP dan pelunasan dapat dicicil?</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Ya, jamaah dapat melakukan pembayaran awal (DP) sesuai ketentuan paket, dan sisa pelunasan dapat dicicil bertahap sebelum batas akhir manifest keberangkatan.
               </p>
             </div>
 
             <div className="bg-[#0D1512] text-white rounded-[20px] p-6 shadow-md border border-white/10 space-y-2">
-              <h3 className="font-extrabold text-sm text-[#C6F135]">Apakah harga paket sudah termasuk tiket pesawat dan visa?</h3>
+              <h3 className="font-extrabold text-sm text-[#F5B81C]">Apakah harga paket sudah termasuk tiket pesawat dan visa?</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
                 Semua harga paket bersifat transparan dan sudah mencakup tiket pesawat PP (direct flight), hotel berbintang, konsumsi 3x sehari, visa umroh, serta bimbingan muthawif.
               </p>
@@ -440,7 +440,7 @@ export default function HomePage() {
       </section>
 
       {/* 7. CTA BANNER */}
-      <section className="bg-[#C6F135] py-16 px-4 sm:px-6 lg:px-8 text-center text-[#111916]">
+      <section className="bg-[#F5B81C] py-16 px-4 sm:px-6 lg:px-8 text-center text-[#111916]">
         <div className="max-w-3xl mx-auto space-y-6">
           <h2 className="text-3xl sm:text-4xl font-black tracking-tight">Siap Melangkah Menuju Baitullah?</h2>
           <p className="text-sm font-medium text-slate-800 max-w-xl mx-auto leading-relaxed">
