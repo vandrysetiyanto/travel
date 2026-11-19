@@ -18,6 +18,7 @@ import { RoomingListTab } from '@/components/dashboard/rooming-list';
 import { TrackingDokumenTab } from '@/components/dashboard/tracking-dokumen';
 import { PresensiBandaraTab } from '@/components/dashboard/presensi-bandara';
 import { TestimonialsTab } from '@/components/dashboard/testimonials';
+import { SettingsResetSection } from '@/components/dashboard/settings-reset';
 import { MasterAgenTab, KomisiAgenTab } from '@/components/dashboard/agen';
 
 import { EmptyState, StatusBadge, DocBadge, FInput, ToastContainer } from '@/components/dashboard/ui-dasar';
@@ -1101,6 +1102,7 @@ function KelolaIzinRole() {
           </div>
         </div>
       )}
+      <SettingsResetSection />
     </div>
   );
 }
