@@ -3,14 +3,13 @@
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Star, CheckCircle2, Heart, Sparkles } from 'lucide-react';
+import { Star, CheckCircle2, Heart } from 'lucide-react';
 
 export default function SubmitTestimonialPage() {
   const [formData, setFormData] = useState({
-    booking_code: '',
     pilgrim_name: '',
-    city: '',
-    package_name: 'Paket Umroh Reguler',
+    city: 'Indonesia',
+    package_name: 'Paket Umroh Al-Barakah',
     rating: 5,
     comment: '',
   });
@@ -43,118 +42,82 @@ export default function SubmitTestimonialPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#fafafa] text-slate-900">
+    <div className="flex flex-col min-h-screen bg-[#F6F7F6] text-[#111916]">
       <Navbar />
 
-      <main className="flex-1 max-w-xl mx-auto px-4 py-12 w-full">
-        <div className="bg-white rounded-3xl border border-slate-200/80 p-8 shadow-sm">
-          <div className="text-center space-y-2 mb-8">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto shadow-2xs">
+      <main className="flex-1 max-w-lg mx-auto px-4 py-16 w-full flex items-center justify-center">
+        <div className="bg-white rounded-[20px] border border-[#E5E7EB] p-8 sm:p-10 shadow-xl w-full space-y-6">
+          <div className="text-center space-y-2">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto shadow-xs">
               <Heart className="w-6 h-6" />
             </div>
-            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Kesan & Pesan Perjalanan Umroh</h1>
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight">Kesan Perjalanan Umroh</h1>
             <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-              Bagikan pengalaman spiritual dan kenyamanan perjalanan ibadah Anda bersama Al-Barakah Travel untuk menginspirasi sesama jamaah.
+              Bagikan pengalaman dan ulasan ibadah Anda bersama Al-Barakah Travel dalam beberapa detik.
             </p>
           </div>
 
           {submitted ? (
-            <div className="text-center py-12 space-y-4 animate-fade-in">
+            <div className="text-center py-10 space-y-4 animate-fade-in">
               <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900">Jazakallah Khairan Katsiran!</h3>
-              <p className="text-xs text-slate-500 max-w-xs mx-auto">
-                Testimoni Anda telah berhasil dikirim dan akan segera ditampilkan di halaman utama setelah melalui verifikasi tim kami.
+              <h3 className="text-xl font-extrabold text-slate-900">Jazakallah Khairan Katsiran!</h3>
+              <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
+                Ulasan Anda sangat berarti bagi kami dan calon jamaah lainnya. Semoga ibadah umroh Anda mabrur.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               {error && <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-xs font-medium">{error}</div>}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Kode Booking (Opsional)</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Nama Lengkap Anda *</label>
                 <input
                   type="text"
-                  placeholder="Cth: TRV-2026-XXXX"
-                  value={formData.booking_code}
-                  onChange={e => setFormData({ ...formData, booking_code: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono bg-slate-50/50 focus:bg-white transition"
+                  required
+                  placeholder="Cth: H. Ahmad Zulkarnain"
+                  value={formData.pilgrim_name}
+                  onChange={e => setFormData({ ...formData, pilgrim_name: e.target.value })}
+                  className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium text-slate-900 outline-none focus:border-slate-400 transition"
                 />
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Jamaah *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Cth: H. Ahmad Zulkarnain"
-                    value={formData.pilgrim_name}
-                    onChange={e => setFormData({ ...formData, pilgrim_name: e.target.value })}
-                    className="w-full p-3 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white transition"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Kota Asal</label>
-                  <input
-                    type="text"
-                    placeholder="Cth: Jakarta Selatan"
-                    value={formData.city}
-                    onChange={e => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full p-3 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white transition"
-                  />
-                </div>
-              </div>
-
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Pilihan Paket Umroh</label>
-                <select
-                  value={formData.package_name}
-                  onChange={e => setFormData({ ...formData, package_name: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white transition font-medium"
-                >
-                  <option value="Paket Umroh Reguler">Paket Umroh Reguler</option>
-                  <option value="Paket Umroh Plus Turki">Paket Umroh Plus Turki</option>
-                  <option value="Paket Umroh VIP Executive">Paket Umroh VIP Executive</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Penilaian Pelayanan & Akomodasi</label>
-                <div className="flex items-center gap-2 py-2">
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Penilaian Pelayanan (Rating) *</label>
+                <div className="flex items-center gap-2 py-1">
                   {[1, 2, 3, 4, 5].map(star => (
                     <button
                       type="button"
                       key={star}
                       onClick={() => setFormData({ ...formData, rating: star })}
-                      className="p-1 text-amber-400 hover:scale-110 transition"
+                      className="p-1.5 text-amber-400 hover:scale-110 transition cursor-pointer"
                     >
-                      <Star className={`w-6 h-6 ${star <= formData.rating ? 'fill-current' : 'text-slate-200'}`} />
+                      <Star className={`w-7 h-7 ${star <= formData.rating ? 'fill-current' : 'text-slate-200'}`} />
                     </button>
                   ))}
-                  <span className="ml-2 text-xs font-bold text-slate-600">{formData.rating} dari 5 Bintang</span>
+                  <span className="ml-2 text-xs font-bold text-slate-700">{formData.rating} / 5 Bintang</span>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Kesan & Pesan Perjalanan *</label>
+                <label className="block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wider">Kesan & Pesan Perjalanan *</label>
                 <textarea
                   required
                   rows={4}
-                  placeholder="Ceritakan pengalaman Anda mengenai hotel, pembimbing ibadah (muthawif), konsumsi, dan pelayanan travel..."
+                  placeholder="Ceritakan pengalaman Anda mengenai hotel, muthawif, dan pelayanan travel..."
                   value={formData.comment}
                   onChange={e => setFormData({ ...formData, comment: e.target.value })}
-                  className="w-full p-3 rounded-xl border border-slate-200 text-xs bg-slate-50/50 focus:bg-white transition resize-none"
+                  className="w-full bg-[#F6F7F6] border border-slate-200 rounded-xl px-4 py-3 text-xs font-medium text-slate-900 outline-none focus:border-slate-400 transition resize-none"
                 ></textarea>
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition shadow-md flex items-center justify-center gap-2"
+                className="w-full py-4 bg-[#111916] hover:bg-black text-[#F5B81C] font-extrabold rounded-full text-xs transition shadow-lg flex items-center justify-center gap-2 cursor-pointer"
               >
-                {loading ? 'Mengirim Testimoni...' : 'Kirim Ulasan Saya 🚀'}
+                {loading ? 'Mengirim Ulasan...' : 'Kirim Ulasan Saya 🚀'}
               </button>
             </form>
           )}
