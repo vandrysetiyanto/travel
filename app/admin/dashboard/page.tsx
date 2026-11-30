@@ -1676,6 +1676,43 @@ function PengaturanTab() {
             </div>
           </form>
 
+            {/* Google Maps Integration Settings */}
+            <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-6 mt-6">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div>
+                  <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-amber-500"></span> Integrasi Ulasan Google Maps (Testimoni Publik)
+                  </h3>
+                  <p className="text-xs text-slate-500">Hubungkan profil Google Business Anda agar ulasan bintang 5 jamaah tampil otomatis di landing page.</p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Google Maps API Key</label>
+                  <input
+                    type="password"
+                    value={profile.google_maps_api_key || ''}
+                    onChange={e => setProfile({ ...profile, google_maps_api_key: e.target.value })}
+                    placeholder="AIzaSy..."
+                    className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1">Dapatkan kunci API dari Google Cloud Console dengan layanan Places API aktif.</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Google Place ID</label>
+                  <input
+                    value={profile.google_place_id || ''}
+                    onChange={e => setProfile({ ...profile, google_place_id: e.target.value })}
+                    placeholder="ChIJ..."
+                    className="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:ring-2 focus:ring-slate-900 focus:outline-none"
+                  />
+                  <p className="text-[11px] text-slate-400 mt-1">ID unik lokasi Google Maps kantor travel Anda.</p>
+                </div>
+              </div>
+            </div>
+
+
           {/* Bank Accounts Section */}
           <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-6 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">

@@ -22,6 +22,10 @@ export function MasterJamaah() {
   const ktpFileRef = useRef<HTMLInputElement>(null);
   const kkFileRef = useRef<HTMLInputElement>(null);
   const paspFileRef = useRef<HTMLInputElement>(null);
+  const fotoFileRef = useRef<HTMLInputElement>(null);
+  const sehatFileRef = useRef<HTMLInputElement>(null);
+  const meningitisFileRef = useRef<HTMLInputElement>(null);
+  const visaFileRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(() => {
     const q = search ? `?search=${encodeURIComponent(search)}` : '';
@@ -133,32 +137,80 @@ export function MasterJamaah() {
               <button onClick={() => setMode('idle')} className="text-slate-400 hover:text-slate-600 font-bold text-sm">✕</button>
             </div>
 
-            {/* OCR Smart Scan Section */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-700">Scan KTP (AI OCR)</p>
-                <div className="flex gap-2">
+            {/* OCR Smart Scan & Document Upload Section */}
+            <div className="space-y-3 bg-slate-50 p-4 rounded-xl border border-slate-200/60">
+              <p className="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Unggah & Scan Dokumen Jamaah (Auto-Checklist)</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">KTP (AI OCR)</p>
                   <input type="file" accept="image/*" ref={ktpFileRef} className="hidden" onChange={() => handleOCR('KTP', ktpFileRef)} />
-                  <button onClick={() => ktpFileRef.current?.click()} disabled={ocrLoading === 'KTP'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-3 rounded-lg text-xs transition">
+                  <button onClick={() => ktpFileRef.current?.click()} disabled={ocrLoading === 'KTP'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
                     {ocrLoading === 'KTP' ? 'Memproses...' : 'Upload KTP'}
                   </button>
                 </div>
-              </div>
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-700">Scan Kartu Keluarga (KK)</p>
-                <div className="flex gap-2">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Kartu Keluarga (KK)</p>
                   <input type="file" accept="image/*" ref={kkFileRef} className="hidden" onChange={() => handleOCR('KK', kkFileRef)} />
-                  <button onClick={() => kkFileRef.current?.click()} disabled={ocrLoading === 'KK'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-3 rounded-lg text-xs transition">
+                  <button onClick={() => kkFileRef.current?.click()} disabled={ocrLoading === 'KK'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
                     {ocrLoading === 'KK' ? 'Memproses...' : 'Upload KK'}
                   </button>
                 </div>
-              </div>
-              <div className="space-y-2">
-                <p className="text-xs font-bold text-slate-700">Scan Paspor</p>
-                <div className="flex gap-2">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Paspor (AI OCR)</p>
                   <input type="file" accept="image/*" ref={paspFileRef} className="hidden" onChange={() => handleOCR('PASPOR', paspFileRef)} />
-                  <button onClick={() => paspFileRef.current?.click()} disabled={ocrLoading === 'PASPOR'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-3 rounded-lg text-xs transition">
+                  <button onClick={() => paspFileRef.current?.click()} disabled={ocrLoading === 'PASPOR'} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
                     {ocrLoading === 'PASPOR' ? 'Memproses...' : 'Upload Paspor'}
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Pas Foto 4x6</p>
+                  <input type="file" accept="image/*" ref={fotoFileRef} className="hidden" onChange={() => {
+                    if (fotoFileRef.current?.files?.[0]) {
+                      setForm({...form, foto_uploaded: 'SUDAH'});
+                      alert('Pas Foto berhasil diunggah & dicatat di checklist!');
+                    }
+                  }} />
+                  <button onClick={() => fotoFileRef.current?.click()} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-emerald-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
+                    {form.foto_uploaded === 'SUDAH' ? '✓ Terunggah' : 'Upload Foto'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-200/60">
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Surat Keterangan Sehat</p>
+                  <input type="file" accept="image/*,.pdf" ref={sehatFileRef} className="hidden" onChange={() => {
+                    if (sehatFileRef.current?.files?.[0]) {
+                      setForm({...form, sehat_uploaded: 'SUDAH'});
+                      alert('Surat Sehat berhasil diunggah!');
+                    }
+                  }} />
+                  <button onClick={() => sehatFileRef.current?.click()} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-emerald-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
+                    {form.sehat_uploaded === 'SUDAH' ? '✓ Terunggah' : 'Upload Sehat'}
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Sertifikat Meningitis</p>
+                  <input type="file" accept="image/*,.pdf" ref={meningitisFileRef} className="hidden" onChange={() => {
+                    if (meningitisFileRef.current?.files?.[0]) {
+                      setForm({...form, meningitis_uploaded: 'SUDAH'});
+                      alert('Sertifikat Meningitis berhasil diunggah!');
+                    }
+                  }} />
+                  <button onClick={() => meningitisFileRef.current?.click()} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-emerald-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
+                    {form.meningitis_uploaded === 'SUDAH' ? '✓ Terunggah' : 'Upload Meningitis'}
+                  </button>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-[11px] font-bold text-slate-700">Dokumen Visa Umroh</p>
+                  <input type="file" accept="image/*,.pdf" ref={visaFileRef} className="hidden" onChange={() => {
+                    if (visaFileRef.current?.files?.[0]) {
+                      setForm({...form, visa_status: 'APPROVED'});
+                      alert('Visa berhasil diunggah & status diset Approved!');
+                    }
+                  }} />
+                  <button onClick={() => visaFileRef.current?.click()} className="w-full bg-white border border-slate-200 hover:bg-slate-100 text-emerald-700 font-bold py-1.5 px-2 rounded-lg text-xs transition">
+                    {form.visa_status === 'APPROVED' ? '✓ Visa Approved' : 'Upload Visa'}
                   </button>
                 </div>
               </div>

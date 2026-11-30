@@ -1,3 +1,4 @@
+import { GoogleReviewsSection } from '@/components/GoogleReviewsSection';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
@@ -391,6 +392,9 @@ export default function HomePage() {
           </div>
         </section>
       )}
+
+      {/* GOOGLE MAPS VERIFIED REVIEWS SECTION */}
+      <GoogleReviewsSection />
 
 {/* 6. FAQ (2 KOLOM - DINAMIS DARI DATABASE) */}
       <section className="bg-white py-24 px-4 sm:px-6 lg:px-8 border-t border-slate-200">

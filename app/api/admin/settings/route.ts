@@ -31,8 +31,8 @@ export async function POST(req: NextRequest) {
 
     if (action === 'UPDATE_PROFILE' && profile) {
       db.prepare(`
-        INSERT INTO company_profile (id, company_name, legal_name, ppiu_number, address, phone, email, website, director_name, city, tagline, updated_at)
-        VALUES (1, @company_name, @legal_name, @ppiu_number, @address, @phone, @email, @website, @director_name, @city, @tagline, CURRENT_TIMESTAMP)
+        INSERT INTO company_profile (id, company_name, legal_name, ppiu_number, address, phone, email, website, director_name, city, tagline, google_maps_api_key, google_place_id, updated_at)
+        VALUES (1, @company_name, @legal_name, @ppiu_number, @address, @phone, @email, @website, @director_name, @city, @tagline, @google_maps_api_key, @google_place_id, CURRENT_TIMESTAMP)
         ON CONFLICT(id) DO UPDATE SET
           company_name = excluded.company_name,
           legal_name = excluded.legal_name,
@@ -44,6 +44,8 @@ export async function POST(req: NextRequest) {
           director_name = excluded.director_name,
           city = excluded.city,
           tagline = excluded.tagline,
+          google_maps_api_key = excluded.google_maps_api_key,
+          google_place_id = excluded.google_place_id,
           updated_at = CURRENT_TIMESTAMP
       `).run(profile);
       catatAudit({ user: auth.user, action: 'UPDATE', module: 'settings', notes: 'Profil perusahaan berhasil diperbarui' });

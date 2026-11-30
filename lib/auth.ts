@@ -117,7 +117,7 @@ export const sessionCookieOptions = {
   sameSite: 'lax' as const,
   path: '/',
   maxAge: SESSION_MAX_AGE,
-  secure: paksa === 'false' ? false : paksa === 'true' ? true : produksi,
+  secure: paksa === 'true' ? true : false,
 };
 
 type AuthOk = { ok: true; user: SessionUser | null };

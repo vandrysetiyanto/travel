@@ -196,14 +196,23 @@ export function ChecklistTab() {
                           {itemsInCat.map((item: any) => {
                             const isDone = item.status === 'SUDAH' || item.status === 'DIAMBIL';
                             const isSaving = savingId === item.id;
+                            const isDoc = item.category === 'Dokumen';
                             return (
                               <div
                                 key={item.id}
-                                onClick={() => !isSaving && toggleStatus(item)}
-                                className={`p-4 rounded-xl border transition cursor-pointer flex items-start gap-3.5 select-none shadow-xs ${
+                                onClick={() => {
+                                  if (isDoc) {
+                                    alert('Dokumen ini tercentang otomatis dari menu Data Jamaah saat berkas diunggah/diverifikasi.');
+                                    return;
+                                  }
+                                  if (!isSaving) toggleStatus(item);
+                                }}
+                                className={`p-4 rounded-xl border transition flex items-start gap-3.5 select-none shadow-xs ${
+                                  isDoc ? 'bg-slate-50/80 border-slate-200 cursor-default' : 'cursor-pointer hover:border-slate-300'
+                                } ${
                                   isDone 
-                                    ? 'bg-emerald-50/40 border-emerald-300/80 hover:bg-emerald-50/70' 
-                                    : 'bg-white border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/50'
+                                    ? 'bg-emerald-50/40 border-emerald-300/80' 
+                                    : 'bg-white border-slate-200/80'
                                 }`}
                               >
                                 <div className="pt-0.5">

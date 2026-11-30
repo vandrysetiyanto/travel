@@ -66,6 +66,35 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+
+    // --- AUTO SYNC CHECKLIST ---
+    const autoSyncChecklist = (jId: number, pNumber: string, vStatus: string) => {
+      try {
+        if (pNumber && pNumber.trim() !== '') {
+          const cmPaspor = db.prepare("SELECT id FROM checklist_master WHERE item_code = 'DOC_PASPOR'").get() as any;
+          if (cmPaspor) {
+            db.prepare(`
+              INSERT INTO jamaah_checklist (jamaah_id, checklist_master_id, status, notes, updated_at)
+              VALUES (?, ?, 'SUDAH', 'Auto-sync dari input nomor paspor', CURRENT_TIMESTAMP)
+              ON CONFLICT(jamaah_id, checklist_master_id) DO UPDATE SET status = 'SUDAH', updated_at = CURRENT_TIMESTAMP
+            `).run(jId, cmPaspor.id);
+          }
+        }
+        if (vStatus && vStatus === 'APPROVED') {
+          const cmVisa = db.prepare("SELECT id FROM checklist_master WHERE item_code = 'DOC_VISA'").get() as any;
+          if (cmVisa) {
+            db.prepare(`
+              INSERT INTO jamaah_checklist (jamaah_id, checklist_master_id, status, notes, updated_at)
+              VALUES (?, ?, 'SUDAH', 'Auto-sync dari status visa', CURRENT_TIMESTAMP)
+              ON CONFLICT(jamaah_id, checklist_master_id) DO UPDATE SET status = 'SUDAH', updated_at = CURRENT_TIMESTAMP
+            `).run(jId, cmVisa.id);
+          }
+        }
+      } catch (e) {
+        console.error('Auto sync checklist error:', e);
+      }
+    };
+
   const auth = await requireAdmin(request);
   if (!auth.ok) return auth.response;
 
@@ -167,6 +196,7 @@ export async function POST(request: Request) {
         emergency_contact || null, medical_notes || null,
         passport_status, marriage_doc_status, visa_status, notes, nik
       );
+      autoSyncChecklist(exist.id, passport_number || kedaluwarsa || '', visa_status);
       return NextResponse.json({ success: true, message: 'Data Jamaah berhasil diperbarui', jamaah_id: exist.id });
     } else {
       const res = db.prepare(`
@@ -184,6 +214,7 @@ export async function POST(request: Request) {
         emergency_contact || null, medical_notes || null,
         passport_status || 'BELUM', marriage_doc_status || 'BELUM', visa_status || 'BELUM', notes || ''
       );
+      autoSyncChecklist(Number(res.lastInsertRowid), passport_number || kedaluwarsa || '', visa_status);
       return NextResponse.json({ success: true, message: 'Jamaah baru berhasil ditambahkan', jamaah_id: Number(res.lastInsertRowid) });
     }
   } catch (error: any) {

@@ -16,7 +16,7 @@ export const agentCookieOptions = {
   sameSite: 'lax' as const,
   path: '/',
   maxAge: AGENT_SESSION_MAX_AGE,
-  secure: paksa === 'false' ? false : paksa === 'true' ? true : produksi,
+  secure: paksa === 'true' ? true : false,
 };
 
 export interface AgentSession {

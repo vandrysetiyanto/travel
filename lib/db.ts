@@ -39,6 +39,10 @@ function ensureIndex(name: string, sql: string) {
 
 export function initDB() {
   try {
+    ensureColumn('company_profile', 'google_maps_api_key', 'google_maps_api_key TEXT');
+    ensureColumn('company_profile', 'google_place_id', 'google_place_id TEXT');
+  } catch {}
+  try {
     const cols = db.prepare('PRAGMA table_info(agents)').all() as { name: string }[];
     if (cols.length > 0) {
       if (!cols.some(c => c.name === 'pin')) db.exec("ALTER TABLE agents ADD COLUMN pin TEXT DEFAULT \x271234\x27");
@@ -48,6 +52,15 @@ export function initDB() {
 
   db.exec(`
     
+    CREATE TABLE IF NOT EXISTS cached_google_reviews (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      place_id TEXT,
+      rating REAL DEFAULT 5.0,
+      total_reviews INTEGER DEFAULT 0,
+      reviews_json TEXT,
+      fetched_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
     CREATE TABLE IF NOT EXISTS company_profile (
       id INTEGER PRIMARY KEY DEFAULT 1,
       company_name TEXT NOT NULL DEFAULT 'Al-Barakah Tour & Travel',
@@ -60,6 +73,8 @@ export function initDB() {
       director_name TEXT DEFAULT 'H. Fachrul Kurniawan',
       city TEXT DEFAULT 'Jakarta Selatan',
       tagline TEXT DEFAULT 'Melayani Ibadah Umroh & Haji Penuh Amanah',
+      google_maps_api_key TEXT,
+      google_place_id TEXT,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     );
 
@@ -485,6 +500,21 @@ export function initDB() {
       VALUES (1, 'Al-Barakah Tour & Travel', 'PT. Al-Barakah Mandiri Utama', 'Izin Kemenag No. 123/PPIU/2024', 'Jl. Jenderal Sudirman No. 45, Jakarta Selatan', '0812-3456-7890', 'info@albarakah.co.id', 'travel.idigivice.com', 'H. Fachrul Kurniawan', 'Jakarta Selatan', 'Melayani Ibadah Umroh & Haji Penuh Amanah')
     `).run();
   }
+
+
+  // Seed default approved testimonials if empty
+  try {
+    const checkTestimonials = db.prepare('SELECT COUNT(*) as count FROM testimonials').get() as { count: number };
+    if (checkTestimonials.count === 0) {
+      db.prepare(`
+        INSERT INTO testimonials (booking_code, pilgrim_name, city, package_name, rating, comment, status)
+        VALUES 
+          ('TRV-2026-001', 'H. Ahmad Zulkarnain', 'Jakarta Selatan', 'Paket Umroh Reguler 9 Hari', 5, 'Alhamdulillah perjalanan umroh sangat berkesan dan terorganisir dengan sangat baik.', 'APPROVED'),
+          ('TRV-2026-002', 'Ibu Siti Aminah', 'Bandung', 'Paket Umroh VIP Plus', 5, 'Fasilitas hotel sangat dekat dengan Masjidil Haram dan Nabawi. Pembimbing ibadahnya amanah.', 'APPROVED')
+      `).run();
+    }
+  } catch {}
+
 
   // Seed default bank accounts
   const checkBank = db.prepare('SELECT COUNT(*) as count FROM bank_accounts').get() as { count: number };
