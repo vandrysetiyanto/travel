@@ -33,18 +33,18 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { action, id, code, name, type, phone, email, bank_name, bank_account_no, bank_holder_name, commission_mode, fix_amount, repeat_policy, tiers, notes } = body;
+    const { action, id, code, name, type, phone, email, bank_name, bank_account_no, bank_holder_name, commission_mode, fix_amount, pin, repeat_policy, tiers, notes } = body;
 
     if (action === 'CREATE_AGENT') {
       if (!code || !name) return NextResponse.json({ success: false, message: 'Kode dan Nama agen wajib diisi' }, { status: 400 });
 
       const ins = db.prepare(`
-        INSERT INTO agents (code, name, type, phone, email, bank_name, bank_account_no, bank_holder_name, commission_mode, fix_amount, repeat_policy, notes)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO agents (code, name, type, phone, email, bank_name, bank_account_no, bank_holder_name, commission_mode, fix_amount, pin, repeat_policy, notes)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `).run(
         code.trim().toUpperCase(), name.trim(), type || 'PERORANGAN',
         phone || '', email || '', bank_name || '', bank_account_no || '', bank_holder_name || '',
-        commission_mode || 'FIX', Number(fix_amount) || 0, repeat_policy || 'ALWAYS', notes || ''
+        commission_mode || 'FIX', Number(fix_amount) || 0, pin || '1234', repeat_policy || 'ALWAYS', notes || ''
       );
 
       const agentId = Number(ins.lastInsertRowid);
@@ -73,6 +73,7 @@ export async function POST(request: Request) {
                bank_holder_name = COALESCE(?, bank_holder_name),
                commission_mode = COALESCE(?, commission_mode),
                fix_amount = COALESCE(?, fix_amount),
+               pin = COALESCE(?, pin),
                repeat_policy = COALESCE(?, repeat_policy),
                notes = COALESCE(?, notes)
          WHERE id = ?

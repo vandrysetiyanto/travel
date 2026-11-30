@@ -252,7 +252,18 @@ export const MIGRATIONS: Migrasi[] = [
         db.exec('ALTER TABLE ledger ADD COLUMN commission_id INTEGER REFERENCES commissions(id) ON DELETE CASCADE');
       }
 
-      // Tambah kolom agent_id di transactions jika belum ada
+      // Tambah kolom pin di agents jika belum ada
+      const hasAgentRepeatPolicy = (db.prepare('PRAGMA table_info(agents)').all() as { name: string }[]).some(c => c.name === 'repeat_policy');
+      if (!hasAgentRepeatPolicy) {
+        db.exec("ALTER TABLE agents ADD COLUMN repeat_policy TEXT DEFAULT \x27ALWAYS\x27");
+      }
+
+            const hasAgentPin = (db.prepare('PRAGMA table_info(agents)').all() as { name: string }[]).some(c => c.name === 'pin');
+      if (!hasAgentPin) {
+        db.exec("ALTER TABLE agents ADD COLUMN pin TEXT DEFAULT \x271234\x27");
+      }
+
+            // Tambah kolom agent_id di transactions jika belum ada
       const hasAgentId = (db.prepare('PRAGMA table_info(transactions)').all() as { name: string }[]).some(c => c.name === 'agent_id');
       if (!hasAgentId) {
         db.exec('ALTER TABLE transactions ADD COLUMN agent_id INTEGER REFERENCES agents(id) ON DELETE SET NULL');

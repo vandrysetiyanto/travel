@@ -53,3 +53,22 @@ body {
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-card, .printable-card * {
+    visibility: visible;
+  }
+  .printable-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 10px !important;
+    background: #ffffff !important;
+  }
+}

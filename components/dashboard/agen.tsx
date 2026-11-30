@@ -13,6 +13,7 @@ export function MasterAgenTab() {
 
   // Form state
   const [code, setCode] = useState('');
+  const [pin, setPin] = useState('1234');
   const [name, setName] = useState('');
   const [type, setType] = useState('PERORANGAN');
   const [phone, setPhone] = useState('');
@@ -42,7 +43,8 @@ export function MasterAgenTab() {
 
   const openCreate = () => {
     setEditItem(null);
-    setCode('AG-' + Math.floor(100 + Math.random() * 900));
+    setCode('MTR' + Math.floor(1000 + Math.random() * 9000));
+    setPin(String(Math.floor(1000 + Math.random() * 9000)));
     setName('');
     setType('PERORANGAN');
     setPhone('');
@@ -63,6 +65,7 @@ export function MasterAgenTab() {
   const openEdit = (ag: any) => {
     setEditItem(ag);
     setCode(ag.code);
+    setPin(ag.pin || '1234');
     setName(ag.name);
     setType(ag.type || 'PERORANGAN');
     setPhone(ag.phone || '');
@@ -85,7 +88,7 @@ export function MasterAgenTab() {
     const payload = {
       action,
       id: editItem?.id,
-      code, name, type, phone, email,
+      code, name, type, phone, email, pin,
       bank_name: bankName, bank_account_no: bankAccNo, bank_holder_name: bankHolder,
       commission_mode: commissionMode,
       fix_amount: Number(fixAmount) || 0,
@@ -195,10 +198,14 @@ export function MasterAgenTab() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl max-h-[90vh] overflow-y-auto">
             <h3 className="text-lg font-bold text-slate-900 mb-4">{editItem ? 'Edit Agen' : 'Tambah Agen Baru'}</h3>
             <form onSubmit={handleSave} className="space-y-4 text-xs">
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">Kode Agen</label>
                   <input type="text" value={code} onChange={e => setCode(e.target.value)} required className="w-full p-2.5 rounded-xl border border-slate-200 font-mono uppercase" />
+                </div>
+                <div>
+                  <label className="block font-bold text-slate-700 mb-1">PIN Login (4 Digit)</label>
+                  <input type="text" value={pin} onChange={e => setPin(e.target.value)} required maxLength={6} className="w-full p-2.5 rounded-xl border border-slate-200 font-mono font-bold" placeholder="1234" />
                 </div>
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">Nama Lengkap</label>

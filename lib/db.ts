@@ -38,6 +38,14 @@ function ensureIndex(name: string, sql: string) {
 }
 
 export function initDB() {
+  try {
+    const cols = db.prepare('PRAGMA table_info(agents)').all() as { name: string }[];
+    if (cols.length > 0) {
+      if (!cols.some(c => c.name === 'pin')) db.exec("ALTER TABLE agents ADD COLUMN pin TEXT DEFAULT \x271234\x27");
+      if (!cols.some(c => c.name === 'repeat_policy')) db.exec("ALTER TABLE agents ADD COLUMN repeat_policy TEXT DEFAULT \x27ALWAYS\x27");
+    }
+  } catch {}
+
   db.exec(`
     
     CREATE TABLE IF NOT EXISTS company_profile (
@@ -53,6 +61,19 @@ export function initDB() {
       city TEXT DEFAULT 'Jakarta Selatan',
       tagline TEXT DEFAULT 'Melayani Ibadah Umroh & Haji Penuh Amanah',
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE IF NOT EXISTS agent_withdrawals (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      agent_id INTEGER NOT NULL,
+      amount REAL NOT NULL,
+      bank_name TEXT,
+      bank_account_no TEXT,
+      bank_holder_name TEXT,
+      status TEXT DEFAULT 'PENDING',
+      notes TEXT,
+      created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      FOREIGN KEY (agent_id) REFERENCES agents(id) ON DELETE CASCADE
     );
 
     CREATE TABLE IF NOT EXISTS bank_accounts (

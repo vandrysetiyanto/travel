@@ -2,7 +2,7 @@
  * Modul Komisi Agen (Fix & Akumulasi bertingkat, Jurnal Akuntansi, Snapshot Repeat Policy).
  */
 import Database from 'better-sqlite3';
-import { tulisLedger } from './ledger.js';
+import { tulisLedger } from './ledger';
 
 export function hitungKomisi(db: Database.Database, agentId: number): { nominal: number; tierApplied: string; jamaahIndex: number } {
   const agen = db.prepare('SELECT * FROM agents WHERE id = ?').get(agentId) as any;

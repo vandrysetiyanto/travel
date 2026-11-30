@@ -559,6 +559,59 @@ export default function TrackForm({ initialCode = '' }: { initialCode?: string }
             </form>
           )}
 
+          {data.payments && data.payments.some((p: any) => p.status === 'APPROVED') && (
+            <div className="bg-white border-2 border-emerald-500/30 rounded-3xl p-6 sm:p-8 space-y-6 shadow-md printable-card">
+              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b pb-4 gap-4">
+                <div>
+                  <span className="bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full">KUITANSI PEMBAYARAN RESMI</span>
+                  <h3 className="text-xl font-black text-slate-900 mt-2">BPU Al-Barakah Travel</h3>
+                  <p className="text-xs text-slate-500">Bukti Penerimaan Pembayaran Ibadah Umroh (Sah & Terverifikasi)</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="bg-slate-900 hover:bg-slate-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs transition flex items-center gap-2 cursor-pointer shadow-xs print:hidden"
+                >
+                  <span>🖨️ Cetak Kuitansi (A5)</span>
+                </button>
+              </div>
+
+              {data.payments.filter((p: any) => p.status === 'APPROVED').map((pay: any, idx: number) => (
+                <div key={idx} className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-4">
+                  <div className="flex justify-between items-center border-b border-slate-200/60 pb-3">
+                    <div>
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">NO. KUITANSI</span>
+                      <span className="font-mono font-black text-slate-900 text-sm">{pay.payment_number || `KW-${reg.booking_code}-${idx+1}`}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">TANGGAL VERIFIKASI</span>
+                      <span className="text-xs font-semibold text-slate-700">{pay.created_at}</span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                    <div>
+                      <span className="text-slate-400 block">Sudah Diterima Dari:</span>
+                      <strong className="text-slate-900 text-sm">{reg.applicant_name} ({reg.phone})</strong>
+                    </div>
+                    <div>
+                      <span className="text-slate-400 block">Tahap Pembayaran:</span>
+                      <strong className="text-slate-900 text-sm">{pay.payment_phase}</strong>
+                    </div>
+                    <div className="col-span-2 pt-2 border-t border-slate-200/60">
+                      <span className="text-slate-400 block">Jumlah Pembayaran (Terverifikasi Admin):</span>
+                      <strong className="text-2xl font-mono font-black text-emerald-700">{formatRupiah(pay.amount)}</strong>
+                    </div>
+                    <div className="col-span-2 bg-emerald-50/70 border border-emerald-200 p-3 rounded-xl text-[11px] text-emerald-900 flex items-center justify-between">
+                      <span>Status: <strong>LUNAS & TERVERIFIKASI KEUANGAN</strong></span>
+                      <span className="font-mono">Booking: {reg.booking_code}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           {data.payments && data.payments.length > 0 && (
             <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-xs">
               <div className="p-4 border-b border-slate-100">

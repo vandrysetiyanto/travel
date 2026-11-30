@@ -27,11 +27,13 @@ export default function Navbar() {
           </Link>
 
           {/* Center Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-slate-300">
             <Link href="/" className="hover:text-[#F5B81C] transition">Beranda</Link>
             <Link href="/packages" className="hover:text-[#F5B81C] transition">Paket Umroh</Link>
             <Link href="/track" className="hover:text-[#F5B81C] transition">Cek Status</Link>
-            <Link href="/track" className="hover:text-[#F5B81C] transition">Tagihan</Link>
+            <Link href="/agent/login" className="hover:text-[#F5B81C] transition text-amber-400 font-bold flex items-center gap-1.5">
+              <span>🤝 Mitra Agen</span>
+            </Link>
           </nav>
 
           {/* Right Action Button & Mobile Toggle */}
@@ -60,6 +62,7 @@ export default function Navbar() {
           <Link href="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold hover:text-[#F5B81C] transition">Beranda</Link>
           <Link href="/packages" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold hover:text-[#F5B81C] transition">Paket Umroh</Link>
           <Link href="/track" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold hover:text-[#F5B81C] transition">Cek Status Tagihan</Link>
+          <Link href="/agent/login" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-amber-400 hover:text-[#F5B81C] transition">🤝 Login Mitra Agen</Link>
           <div className="pt-4 border-t border-white/10">
             <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="block w-full py-3.5 bg-[#F5B81C] text-[#111916] font-extrabold rounded-full text-center shadow-lg">
               Daftar Sekarang
