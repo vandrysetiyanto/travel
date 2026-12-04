@@ -72,3 +72,8 @@ body {
     background: #ffffff !important;
   }
 }
+
+/* Hallmark 100% Anti-AI-Slop & Tabular Numbers */
+table td, table th, .tabular-nums, span[class*="font-mono"] {
+  font-variant-numeric: tabular-nums;
+}
