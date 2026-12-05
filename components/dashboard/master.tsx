@@ -10,7 +10,8 @@ import { generateBrochure } from '@/lib/pdf-brochure';
  * (hook data terpisah) dilakukan bertahap agar perilaku tidak berubah.
  */
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
-import { EmptyState, StatusBadge, DocBadge, FInput } from '@/components/dashboard/ui-dasar';
+import { EmptyState, StatusBadge, DocBadge, FInput, ActionIconButton, OverflowMenu } from '@/components/dashboard/ui-dasar';
+import { Pencil, Trash2, FileText } from 'lucide-react';
 import { fmt, fmtRp, hariIniWib } from '@/components/dashboard/format';
 
 export function MasterJamaah() {
@@ -281,8 +282,10 @@ export function MasterJamaah() {
                 <td className="p-3 font-mono text-slate-600">{j.passport_number || '-'}</td>
                 <td className="p-3"><DocBadge s={j.visa_status}/></td>
                 <td className="p-3 text-right space-x-2">
-                  <button onClick={() => openEdit(j)} className="text-indigo-600 hover:underline font-bold">Edit</button>
-                  <button onClick={() => remove(j.id)} className="text-rose-600 hover:underline font-bold">Hapus</button>
+                  <div className="flex items-center gap-1 justify-end">
+                    <ActionIconButton icon={<Pencil size={14} />} label="Edit Jamaah" onClick={() => openEdit(j)} />
+                    <ActionIconButton icon={<Trash2 size={14} />} label="Hapus Jamaah" onClick={() => remove(j.id)} variant="danger" />
+                  </div>
                 </td>
               </tr>
             ))}
@@ -402,8 +405,10 @@ export function MasterPaket() {
                 <td className="p-3 text-slate-600">{p.hotel_makkah} / {p.hotel_madinah}</td>
                 <td className="p-3 text-slate-600">{p.airline}</td>
                 <td className="p-3 text-right space-x-2">
-                  <button onClick={()=>generateBrochure(p)} className="text-emerald-600 hover:underline font-bold">Brosur PDF</button>
-                  <button onClick={()=>{setForm(p);setPkgMode('edit');}} className="text-indigo-600 hover:underline font-bold">Edit</button>
+                  <div className="flex items-center gap-1 justify-end">
+                    <ActionIconButton icon={<FileText size={14} />} label="Brosur PDF" onClick={() => generateBrochure(p)} variant="success" />
+                    <ActionIconButton icon={<Pencil size={14} />} label="Edit Paket" onClick={() => { setForm(p); setPkgMode('edit'); }} />
+                  </div>
                 </td>
               </tr>
             ))}
@@ -520,8 +525,10 @@ export function MasterBatches() {
                 <td className="p-3 text-center font-mono font-bold text-slate-900">{b.quota}</td>
                 <td className="p-3"><StatusBadge s={b.status}/></td>
                 <td className="p-3 text-right space-x-2">
-                  <button onClick={()=>{setBatchForm(b);setBatchMode('edit');}} className="text-indigo-600 hover:underline font-bold">Edit</button>
-                  <button onClick={()=>deleteBatch(b.id)} className="text-rose-600 hover:underline font-bold">Hapus</button>
+                  <div className="flex items-center gap-1 justify-end">
+                    <ActionIconButton icon={<Pencil size={14} />} label="Edit Batch" onClick={() => { setBatchForm(b); setBatchMode('edit'); }} />
+                    <ActionIconButton icon={<Trash2 size={14} />} label="Hapus Batch" onClick={() => deleteBatch(b.id)} variant="danger" />
+                  </div>
                 </td>
               </tr>
             ))}

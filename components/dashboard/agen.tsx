@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { fmtRp } from './format';
-import { ToastContainer } from './ui-dasar';
+import { ToastContainer, ActionIconButton } from './ui-dasar';
+import { Pencil, Trash2 } from 'lucide-react';
 
 export function MasterAgenTab() {
   const [agents, setAgents] = useState<any[]>([]);
@@ -182,9 +183,9 @@ export function MasterAgenTab() {
                   <span className="text-slate-400">Referral: </span>
                   <b className="text-slate-900">{ag.total_referrals || 0} jamaah</b>
                 </div>
-                <div className="space-x-2">
-                  <button onClick={() => openEdit(ag)} className="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg font-bold hover:bg-slate-200">Edit</button>
-                  <button onClick={() => handleDelete(ag.id)} className="px-3 py-1 bg-rose-50 text-rose-600 rounded-lg font-bold hover:bg-rose-100">Hapus</button>
+                <div className="flex items-center gap-1">
+                  <ActionIconButton icon={<Pencil size={14} />} label="Edit Agen" onClick={() => openEdit(ag)} />
+                  <ActionIconButton icon={<Trash2 size={14} />} label="Hapus Agen" onClick={() => handleDelete(ag.id)} variant="danger" />
                 </div>
               </div>
             </div>

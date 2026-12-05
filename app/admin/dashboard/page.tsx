@@ -23,7 +23,7 @@ import { SettingsPartnersSection } from '@/components/dashboard/settings-partner
 import { SettingsFaqSection } from '@/components/dashboard/settings-faq';
 import { MasterAgenTab, KomisiAgenTab } from '@/components/dashboard/agen';
 
-import { EmptyState, StatusBadge, DocBadge, FInput, ToastContainer } from '@/components/dashboard/ui-dasar';
+import { EmptyState, StatusBadge, DocBadge, FInput, ToastContainer, ActionIconButton } from '@/components/dashboard/ui-dasar';
 
 
 /* ===================== EMPTY STATE HELPER ===================== */
@@ -31,7 +31,7 @@ import { EmptyState, StatusBadge, DocBadge, FInput, ToastContainer } from '@/com
 /* ===================== TOAST NOTIFICATION ===================== */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Bed, CheckSquare, FileText, Search, QrCode, MessageSquare, Calculator, Wallet, LayoutDashboard, Users, Package, Boxes, ShoppingBag, Receipt, TrendingUp, Plane, ClipboardList, Building2, ShieldCheck, LogOut, Menu, X, CheckCircle2, Clock, AlertCircle, RefreshCw, BookOpen, CreditCard, FileSpreadsheet, KeyRound, History } from 'lucide-react';
+import { Pencil, Trash2, Bed, CheckSquare, FileText, Search, QrCode, MessageSquare, Calculator, Wallet, LayoutDashboard, Users, Package, Boxes, ShoppingBag, Receipt, TrendingUp, Plane, ClipboardList, Building2, ShieldCheck, LogOut, Menu, X, CheckCircle2, Clock, AlertCircle, RefreshCw, BookOpen, CreditCard, FileSpreadsheet, KeyRound, History } from 'lucide-react';
 
 
 
@@ -489,7 +489,7 @@ function TransaksiTab() {
               <th className="p-3 text-right">Dibayar</th>
               <th className="p-3 text-right">Sisa</th>
               <th className="p-3">Status</th>
-              <th className="p-3 text-right">Aksi</th>
+              <th className="p-3 text-right sticky right-0 bg-slate-50 z-10 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.05)]">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -675,7 +675,7 @@ function KelolaStaf() {
               <th className="p-3">Nama</th>
               <th className="p-3">Email</th>
               <th className="p-3">Role</th>
-              <th className="p-3 text-right">Aksi</th>
+              <th className="p-3 text-right sticky right-0 bg-slate-50 z-10 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.05)]">Aksi</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -686,9 +686,11 @@ function KelolaStaf() {
                 <td className="p-3">
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${u.role==='OWNER'?'bg-indigo-50 text-indigo-700':'bg-slate-100 text-slate-700'}`}>{u.role}</span>
                 </td>
-                <td className="p-3 text-right space-x-2">
-                  <button onClick={()=>{setForm(u);setMode('edit');}} className="text-indigo-600 hover:underline font-bold">Edit</button>
-                  <button onClick={()=>remove(u.id)} className="text-rose-600 hover:underline font-bold">Hapus</button>
+                <td className="p-3 text-right sticky right-0 bg-white shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.05)]">
+                  <div className="flex items-center gap-1 justify-end">
+                    <ActionIconButton icon={<Pencil size={14} />} label="Edit Staf" onClick={()=>{setForm(u);setMode('edit');}} />
+                    <ActionIconButton icon={<Trash2 size={14} />} label="Hapus Staf" onClick={()=>remove(u.id)} variant="danger" />
+                  </div>
                 </td>
               </tr>
             ))}
@@ -2499,7 +2501,7 @@ function MasterCOATab() {
               <th className="text-left px-4 py-3 font-bold">Nama Akun</th>
               <th className="text-left px-4 py-3 font-bold">Tipe</th>
               <th className="text-left px-4 py-3 font-bold">Kelompok</th>
-              <th className="text-right px-4 py-3 font-bold">Aksi</th>
+              <th className="text-right px-4 py-3 font-bold sticky right-0 bg-slate-50 z-10 shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.05)]">Aksi</th>
             </tr>
           </thead>
           <tbody>
@@ -2511,14 +2513,20 @@ function MasterCOATab() {
                 <td className="px-4 py-3">
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">{item.coa_group}</span>
                 </td>
-                <td className="px-4 py-3 text-right space-x-2">
-                  <button
-                    onClick={() => { setEditId(item.id); setCode(item.coa_code); setName(item.coa_name); setType(item.coa_type); setGroup(item.coa_group); setShowModal(true); }}
-                    className="text-blue-600 hover:underline font-semibold"
-                  >
-                    Edit
-                  </button>
-                  <button onClick={() => handleDelete(item.id)} className="text-rose-600 hover:underline font-semibold">Hapus</button>
+                <td className="px-4 py-3 text-right sticky right-0 bg-white shadow-[-4px_0_8px_-4px_rgba(0,0,0,0.05)]">
+                  <div className="flex items-center gap-1 justify-end">
+                    <ActionIconButton
+                      icon={<Pencil size={14} />}
+                      label="Edit Akun COA"
+                      onClick={() => { setEditId(item.id); setCode(item.coa_code); setName(item.coa_name); setType(item.coa_type); setGroup(item.coa_group); setShowModal(true); }}
+                    />
+                    <ActionIconButton
+                      icon={<Trash2 size={14} />}
+                      label="Hapus Akun COA"
+                      onClick={() => handleDelete(item.id)}
+                      variant="danger"
+                    />
+                  </div>
                 </td>
               </tr>
             ))}

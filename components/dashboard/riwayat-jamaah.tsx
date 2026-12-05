@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { EmptyState } from '@/components/dashboard/ui-dasar';
+import { EmptyState, ActionIconButton } from '@/components/dashboard/ui-dasar';
+import { ChevronRight, ChevronDown } from 'lucide-react';
 import { fmtRp } from '@/components/dashboard/format';
 
 /**
@@ -141,18 +142,29 @@ export function RiwayatJamaahTab() {
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-slate-50 text-slate-600 border-b border-slate-200 text-left">
+                <th className="p-3 w-12 text-center">Expand</th>
                 <th className="p-3">Jamaah</th>
                 <th className="p-3 text-center">Umroh ke-</th>
                 <th className="p-3">Terakhir</th>
                 <th className="p-3 text-center">Paket</th>
                 <th className="p-3">Status</th>
-                <th className="p-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {data.map((j) => (
                 <React.Fragment key={j.jamaah_id}>
                   <tr className="hover:bg-slate-50 transition">
+                    <td className="p-3 text-center">
+                      {j.riwayat.length > 0 ? (
+                        <ActionIconButton
+                          icon={terbuka === j.jamaah_id ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                          label={terbuka === j.jamaah_id ? "Tutup Riwayat" : `Lihat Riwayat (${j.riwayat.length})`}
+                          onClick={() => setTerbuka(terbuka === j.jamaah_id ? null : j.jamaah_id)}
+                        />
+                      ) : (
+                        <span className="text-slate-300">—</span>
+                      )}
+                    </td>
                     <td className="p-3">
                       <span className="block font-bold text-slate-900">{j.full_name}</span>
                       <span className="block text-[10px] text-slate-400 font-mono">{j.nik}</span>
@@ -182,21 +194,11 @@ export function RiwayatJamaahTab() {
                         {TEKS_STATUS[j.status_terkini]}
                       </span>
                     </td>
-                    <td className="p-3 text-right">
-                      {j.riwayat.length > 0 ? (
-                        <button onClick={() => setTerbuka(terbuka === j.jamaah_id ? null : j.jamaah_id)}
-                          className="text-indigo-600 hover:underline font-bold">
-                          {terbuka === j.jamaah_id ? 'Tutup' : `Lihat ${j.riwayat.length}`}
-                        </button>
-                      ) : (
-                        <span className="text-slate-300">—</span>
-                      )}
-                    </td>
                   </tr>
 
                   {terbuka === j.jamaah_id && (
                     <tr className="bg-slate-50/70">
-                      <td colSpan={6} className="p-0">
+                      <td colSpan={7} className="p-0">
                         <div className="p-4 space-y-1.5">
                           <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">
                             Riwayat keberangkatan (urut waktu)

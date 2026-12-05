@@ -98,3 +98,70 @@ export function FInput({ label, field, type, form, setForm, placeholder, maxLeng
     </div>
   );
 }
+
+
+export function ActionIconButton({ icon, label, onClick, variant = 'default' }: {
+  icon: React.ReactNode;
+  label: string;
+  onClick: () => void;
+  variant?: 'default' | 'danger' | 'success';
+}) {
+  return (
+    <div className="relative group inline-block">
+      <button
+        type="button"
+        onClick={onClick}
+        aria-label={label}
+        className={`p-2 rounded-xl border transition flex items-center justify-center ${
+          variant === 'danger'
+            ? 'border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100'
+            : variant === 'success'
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100'
+            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-xs'
+        }`}
+      >
+        {icon}
+      </button>
+      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:flex px-2 py-1 bg-slate-900 text-white text-[10px] font-semibold rounded-md whitespace-nowrap shadow-md z-50 pointer-events-none">
+        {label}
+        <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-900"></div>
+      </div>
+    </div>
+  );
+}
+
+
+export function OverflowMenu({ items }: {
+  items: { label: string; icon?: React.ReactNode; onClick: () => void; danger?: boolean }[];
+}) {
+  const [isOpen, setIsOpen] = React.useState(false);
+  return (
+    <div className="relative inline-block text-left">
+      <button
+        type="button"
+        onClick={() => setIsOpen(!isOpen)}
+        className="p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-xs flex items-center justify-center"
+        aria-label="More actions"
+      >
+        <span className="text-xs font-black tracking-widest">...</span>
+      </button>
+      {isOpen && (
+        <div className="absolute right-0 mt-2 w-44 rounded-2xl bg-white border border-slate-200 shadow-xl py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+          {items.map((item, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => { setIsOpen(false); item.onClick(); }}
+              className={`w-full text-left px-4 py-2 text-xs font-semibold flex items-center gap-2 hover:bg-slate-50 transition ${
+                item.danger ? 'text-rose-600 hover:bg-rose-50' : 'text-slate-700'
+              }`}
+            >
+              {item.icon && <span className="shrink-0">{item.icon}</span>}
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

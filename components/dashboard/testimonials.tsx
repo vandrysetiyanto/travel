@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Star, CheckCircle2, Trash2, MessageSquare, Send } from 'lucide-react';
-import { ToastContainer } from './ui-dasar';
+import { ToastContainer, ActionIconButton } from './ui-dasar';
 
 export function TestimonialsTab() {
   const [testimonials, setTestimonials] = useState<any[]>([]);
@@ -101,15 +101,13 @@ export function TestimonialsTab() {
                       {t.status}
                     </span>
                   </td>
-                  <td className="p-3 text-right space-x-1">
-                    {t.status !== 'APPROVED' && (
-                      <button onClick={() => handleAction(t.id, 'APPROVE')} className="px-2.5 py-1 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700">
-                        Setujui
-                      </button>
-                    )}
-                    <button onClick={() => handleAction(t.id, 'DELETE')} className="px-2.5 py-1 bg-rose-50 text-rose-600 rounded-lg font-bold hover:bg-rose-100">
-                      Hapus
-                    </button>
+                  <td className="p-3 text-right">
+                    <div className="flex items-center gap-1 justify-end">
+                      {t.status !== 'APPROVED' && (
+                        <ActionIconButton icon={<CheckCircle2 size={14} />} label="Setujui Testimoni" onClick={() => handleAction(t.id, 'APPROVE')} variant="success" />
+                      )}
+                      <ActionIconButton icon={<Trash2 size={14} />} label="Hapus Testimoni" onClick={() => handleAction(t.id, 'DELETE')} variant="danger" />
+                    </div>
                   </td>
                 </tr>
               ))}
